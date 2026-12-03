@@ -1,7 +1,7 @@
 'use strict';
 /* Kareem & Maha wedding invitation. Static site, no build step, no backend (phase 1). */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('km_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('km_'+k,JSON.stringify(v))}catch(e){}}};
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function toast(t){$$('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
@@ -83,13 +83,13 @@ function render(){
 }
 function wire(){
  const open=()=>{const e=$('#env');if(e.classList.contains('opened'))return;$('#seal').classList.add('broken');setTimeout(()=>e.classList.add('opened'),400);setTimeout(()=>$('#envelope').classList.add('open'),1700);setTimeout(()=>{$('#envelope').style.display='none'},3000);LS.set('opened',1)};
- $('#seal').onclick=open;$('#seal').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()};
+ window.__openEnv=open;['click','touchend'].forEach(ev=>{$('#env').addEventListener(ev,function(e){if(ev==='touchend')e.preventDefault();open()})});setTimeout(()=>{if($('#envelope').style.display!=='none'){try{open()}catch(x){$('#envelope').style.display='none'}}},12000);$('#seal').onclick=null;$('#seal').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open()};
  $('#menu').onclick=()=>$('#drawer').classList.toggle('show');
  $$('#drawer a').forEach(a=>a.onclick=e=>{$('#drawer').classList.remove('show');if(a.id==='adminLink'){e.preventDefault();adminGate()}});
  $('#mclose').onclick=closeModal;
  document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openExp(+t.dataset.open)});
- welcome();countdownLoop();chapters();details();rsvp();gallery();wishes();
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.01});$$('.reveal').forEach(e=>io.observe(e));
+ [welcome,countdownLoop,chapters,details,rsvp,gallery,wishes].forEach(f=>{try{f()}catch(x){window.onerror&&window.onerror(f.name+': '+x.message)}});
+ try{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.01});$$('.reveal').forEach(e=>io.observe(e))}catch(x){$$('.reveal').forEach(e=>e.classList.add('in'))}setTimeout(()=>$$('.reveal').forEach(e=>e.classList.add('in')),4000);
 }
 function welcome(){
  let h='';
@@ -309,8 +309,7 @@ function adminOpen(tab){
  if($('#exr'))$('#exr').onclick=()=>{const r=LS.get('rsvps',[]);const csv='name,attending,count\n'+r.map(x=>[x.name,x.yes?'yes':'no',x.n].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rsvps.csv';a.click()};
 }
 /* ---------- boot: an optional config.json committed to the repo supplies defaults when this device has no local edits ---------- */
-fetch('config.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
- if(j&&!LS.get('cfg',null)){CFG=Object.assign({},DEFAULTS,j);CFG.texts=Object.assign({},DEFAULTS.texts,j.texts||{});setZW()}
- render();
-});
+let booted=false;function boot(j){if(booted)return;booted=true;try{if(j&&!LS.get('cfg',null)){CFG=Object.assign({},DEFAULTS,j);CFG.texts=Object.assign({},DEFAULTS.texts,j.texts||{});setZW()}}catch(x){}try{render()}catch(x){window.onerror(x.message)}}
+setTimeout(()=>boot(null),1500);
+try{fetch('config.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(boot)}catch(x){boot(null)}
 REN[77]=el=>{el.innerHTML=`<div class="paper" style="background:#efe0bd;font-family:'Aref Ruqaa';font-size:22px;white-space:pre-wrap;position:relative">${esc(CFG.texts.letterK)}<div class="seal" style="position:static;margin:16px auto 0;animation:none">ك&amp;م</div></div>`};
