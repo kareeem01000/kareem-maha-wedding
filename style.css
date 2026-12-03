@@ -23,8 +23,8 @@ label{font-size:14px;color:var(--gold2)}
 .lead{color:var(--beige);line-height:2}
 .sec-title{text-align:center;font-size:clamp(28px,7vw,44px);margin-bottom:8px;color:var(--gold2)}
 .sec-sub{text-align:center;color:var(--silver);margin-bottom:30px}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}
+.js .reveal.in{opacity:1;transform:none}
 /* envelope */
 #envelope{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#1c2f63,#050b1d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity 1.2s,transform 1.2s}
 #envelope.open{opacity:0;transform:scale(1.4);pointer-events:none}
