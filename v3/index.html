@@ -669,6 +669,29 @@ footer{background:#080b11;color:var(--muted)}
 @keyframes elift{0%{transform:none}30%{transform:translateY(-7px) rotate(-.16deg)}72%{transform:translateY(-3px) rotate(-.05deg)}100%{transform:none}}
 #env.drift .ecardwrap{clip-path:inset(0 0 0 0)}
 #env.drift .ephoto,#env.drift .eshadow,#env.drift .efront{transform:translateY(104vh);transition:transform .66s cubic-bezier(.45,.05,.55,.95)}
+
+/* 5:09 choreography: envelope recedes, card rises from below */
+#env .estage{transform:translate3d(0,0,0);will-change:transform;transition:transform 1s cubic-bezier(.3,.62,.24,1);z-index:1}
+#env.open .estage{transform:translate3d(0,-6px,0) scale(1.05)}
+#env.recede .estage{transform:translate3d(0,-6%,0) scale(.84)}
+#env .escrim{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s ease;background:radial-gradient(120% 80% at 50% 26%,rgba(10,18,38,.5),rgba(6,10,24,.88))}
+#env.recede .escrim{opacity:1}
+#env .ecardwrap{position:absolute;left:7%;right:7%;top:50%;bottom:auto;height:auto;overflow:visible;z-index:6;pointer-events:none;visibility:hidden;clip-path:none;
+  transform:translate3d(0,calc(-50% + var(--rise,110vh)),0);transition:transform 1s cubic-bezier(.16,.8,.18,1);will-change:transform}
+#env.open .ecardwrap{visibility:visible}
+#env .ecardpos{position:static;transform:none;transition:none}
+#env .ecard{position:relative;left:auto;right:auto;bottom:auto;transform:none;transition:none}
+#env .eframe{box-shadow:0 -10px 20px -12px rgba(92,62,20,.3),0 26px 50px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+#env .eshadow{display:none}
+
+#env .eghost{position:absolute;inset:-15%;background-size:cover;background-position:center 58%;filter:blur(26px) brightness(.72) saturate(.9);opacity:0;transition:opacity .9s ease;z-index:0;pointer-events:none}
+#env.recede .eghost{opacity:1}
+#env .ecardwrap{transition:transform 1s cubic-bezier(.16,.8,.18,1)}
+
+#env .efade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease;box-shadow:inset 0 0 90px 52px rgba(6,10,24,.92);z-index:5}
+#env.recede .efade{opacity:1}
+
+#env .estage{-webkit-mask-image:radial-gradient(118% 108% at 50% 48%,#000 66%,rgba(0,0,0,.6) 86%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(118% 108% at 50% 48%,#000 66%,rgba(0,0,0,.6) 86%,rgba(0,0,0,0) 100%)}
 </style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
@@ -957,45 +980,27 @@ function build(){
   var d=document.createElement('div');d.id='env';
   var photo='style="background-image:url(data:image/jpeg;base64,'+ENV_A+')"';
   d.innerHTML='<div class="esnow">'+dots+'</div>'+
+   '<div class="eghost" '+photo+'></div>'+
    '<div class="estage">'+
      '<div class="ephoto epa" '+photo+'></div>'+
-     '<div class="ecardwrap"><div class="ecardpos"><div class="ecard"><div class="eframe"><span class="en-e">Wedding Invitation</span><p class="en-h">\u0643\u0631\u064a\u0645 \u0648\u0645\u0647\u0627</p><span class="en-rule"></span><p class="en-date">\u0661\u0663 \u0645\u0627\u0631\u0633 \u0662\u0660\u0662\u0667</p><p class="en-d">\u0642\u0627\u0639\u0629 \u0627\u0644\u0644\u0624\u0644\u0624\u0629 \u00b7 \u0627\u0644\u062e\u0627\u0631\u062c\u0629</p></div></div></div></div>'+
-     '<div class="eshadow"></div>'+
      '<div class="eseal esl"><span>\u0643 &amp; \u0645</span></div>'+
      '<div class="eseal esr"><span>\u0643 &amp; \u0645</span></div>'+
+     '<div class="efade"></div>'+
      '<div class="efront"><span>\u0643\u0631\u064a\u0645 \u0648\u0645\u0647\u0627</span></div>'+
    '</div>'+
+   '<div class="escrim"></div>'+
+   '<div class="ecardwrap"><div class="ecardpos"><div class="ecard"><div class="eframe"><span class="en-e">Wedding Invitation</span><p class="en-h">\u0643\u0631\u064a\u0645 \u0648\u0645\u0647\u0627</p><span class="en-rule"></span><p class="en-date">\u0661\u0663 \u0645\u0627\u0631\u0633 \u0662\u0660\u0662\u0667</p><p class="en-d">\u0642\u0627\u0639\u0629 \u0627\u0644\u0644\u0624\u0644\u0624\u0629 \u00b7 \u0627\u0644\u062e\u0627\u0631\u062c\u0629</p></div></div></div></div>'+
    '<button class="openbtn" id="envopen">\u0627\u0641\u062a\u062d \u0627\u0644\u062f\u0639\u0648\u0629</button><button class="skip" id="envskip">\u062a\u062e\u0637\u064a</button><button class="tap" id="envtap" aria-label="\u0627\u0641\u062a\u062d \u0627\u0644\u062f\u0639\u0648\u0629"></button>';
   document.body.appendChild(d);window.__envGate=true;
-  var IW=1536,IH=1024,FP=[[150,168],[1278,158],[722,628]];
-  function geom(){
-    var st=d.querySelector('.estage'),pos=d.querySelector('.ecardpos');
-    if(!st)return;
-    var w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
-    var sc=Math.max(w/IW,h/IH),rw=IW*sc,rh=IH*sc;
-    var ox=(w-rw)/2,oy=(h-rh)*0.58;
-    var ax=ox+FP[0][0]*sc, ay=oy+FP[0][1]*sc;
-    var bx=ox+FP[1][0]*sc, by=oy+FP[1][1]*sc;
-    var line=(ay+by)/2;
-    st.style.setProperty('--line',line+'px');
-    st.__line=line;
-    if(pos&&!d.classList.contains('open'))pos.style.setProperty('--y',(line+12)+'px');
-  }
-  window.__envGeom=geom;geom();setTimeout(geom,60);setTimeout(geom,400);
-  window.addEventListener('resize',geom);
   var opened=false;
   function open(){
     if(opened)return;opened=true;
-    var st=d.querySelector('.estage'),pos=d.querySelector('.ecardpos'),card=d.querySelector('.ecard');
-    var line=(st&&st.__line)||110, h=st?st.clientHeight:658;
-    var ch=(card&&card.offsetHeight)||150;
-    if(pos)pos.style.setProperty('--y',(line+12)+'px');
+    var pos=d.querySelector('.ecardwrap');
     d.classList.add('open');window.__envGate=false;
     if(window.__bgmStart)window.__bgmStart();
-    setTimeout(function(){if(pos)pos.style.setProperty('--y',(line-ch*0.55)+'px')},430);
-    setTimeout(function(){if(card)card.style.setProperty('--s','1.13');if(pos)pos.style.setProperty('--y',(line-ch*0.42)+'px')},1050);
-    setTimeout(function(){d.classList.add('drift')},1120);
-    setTimeout(function(){d.classList.add('gone');try{sessionStorage.setItem('envSeen','1')}catch(e){}},2900);
+    setTimeout(function(){if(pos)pos.style.setProperty('--rise','0vh')},850);
+    setTimeout(function(){d.classList.add('recede')},850);
+    setTimeout(function(){d.classList.add('gone');try{sessionStorage.setItem('envSeen','1')}catch(e){}},2700);
   }
   d.querySelector('#envtap').onclick=open;var ob=d.querySelector('#envopen');if(ob)ob.onclick=open;
   d.querySelector('#envskip').onclick=function(e){e.stopPropagation();d.classList.add('gone');window.__envGate=false;if(window.__bgmStart)window.__bgmStart();try{sessionStorage.setItem('envSeen','1')}catch(_){}};
