@@ -270,7 +270,7 @@ chk:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 star:'<svg class="ic" viewBox="0 0 24 24" fill="#d9bf8c"><path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4z"/></svg>'};
 /* helpers */
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('show')},2300)}
-function baseUrl(){return location.origin+location.pathname}
+function baseUrl(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://kareeem01000.github.io/kareem-maha-wedding/v2/'}
 function copy(txt,msg){var done=function(){toast(msg||'اتنسخ')};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb()})}else fb()}catch(e){fb()}
 function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
 function waLink(text,phone){return 'https://wa.me/'+(phone?String(phone).replace(/\D/g,''):'')+'?text='+encodeURIComponent(text)}
