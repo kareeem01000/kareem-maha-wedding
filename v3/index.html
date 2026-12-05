@@ -311,6 +311,43 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .card.dc small{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
 
 .greet .btn,.greet .btn.navy{background:none!important;color:var(--gold)!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(184,148,90,.5)!important;border-radius:0!important;min-height:0!important;padding:2px 0 5px!important;font-weight:600}
+
+/* stationer pass 8: inner screens */
+.card{background:none!important;border:0!important;border-top:1px solid rgba(184,148,90,.28)!important;border-radius:0!important;box-shadow:none!important;padding:24px 0 8px!important}
+.card+.card{margin-top:0!important}
+.fld label{font-family:var(--display);font-size:15px!important;letter-spacing:.05em;color:var(--gold)!important;font-weight:600}
+.fld input,.fld textarea,.fld select,.search{border:0!important;border-bottom:1px solid rgba(184,148,90,.5)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:8px 2px!important;min-height:42px!important}
+.fld input:focus,.fld textarea:focus,.search:focus{border-bottom-color:var(--gold)!important;box-shadow:none!important}
+.stp{gap:26px;margin:10px 0 6px;border-top:1px solid rgba(184,148,90,.2);border-bottom:1px solid rgba(184,148,90,.2);padding:6px 0}
+.stp button{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:var(--gold);font-size:26px!important;padding:0 16px!important}
+.stp output{font-size:38px;color:var(--ink)}
+.steps i{height:2px;border-radius:0;background:rgba(184,148,90,.22)}
+.btn.gold.block{border-radius:2px}
+
+/* stepper: plus on the leading (right) side in RTL */
+.stp{flex-direction:row-reverse}
+
+/* stationer pass 9: wishes + story cards */
+.qk button,.qk .qkc{background:none!important;border:0!important;border-bottom:1px solid rgba(184,148,90,.45)!important;border-radius:0!important;padding:4px 2px 6px!important;color:var(--gold)!important;font-size:14px!important;white-space:nowrap}
+.qk{gap:18px;overflow-x:auto;padding:2px 0 6px}
+.fld textarea{resize:none!important}
+.tl .ch,.tl .card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.tl .ph{border-radius:0!important}
+
+/* stationer pass 10: sheets */
+.sheet,.sheet.narrow{border-radius:0!important;box-shadow:0 -1px 0 rgba(184,148,90,.35)!important;padding-top:18px}
+.grab{width:44px;height:2px;border-radius:0;background:rgba(184,148,90,.45);margin:2px auto 10px}
+.mh .x{border-radius:0!important;background:none!important;color:var(--gold);width:auto;height:auto;padding:6px}
+.cv{border-radius:0!important;box-shadow:0 1px 0 rgba(184,148,90,.25)!important}
+
+#msheet{border-radius:0!important;box-shadow:none!important}
+#msheet>.sheet{border-radius:0!important}
+
+.ch{border-radius:0!important;box-shadow:none!important;background:none!important}
+.ch .im{border-radius:0!important}
+
+.ex,.gi,.ex .th,.gi .im{border-radius:0!important}
+.badge{border-radius:2px!important;letter-spacing:.02em}
 </style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
@@ -384,7 +421,7 @@ if(n)tick()})();
 function topbar(home){return '<div class="top'+(home?'':' solid')+'" id="top">'+(home?'<div class="tn">'+ART.mark()+'<span>ك &amp; م</span></div>':'<a class="tb" href="#/" aria-label="رجوع">'+I.back+'</a>')+'<div class="tbs"><button class="tb" id="bMenu" aria-label="القائمة">'+I.menu+'</button></div></div>'}
 function openDrawer(){$('#drawer').classList.add('show');$('#back').classList.add('show')}
 function closeAll(){$('#drawer').classList.remove('show');$('#msheet').classList.remove('show');$('#back').classList.remove('show');if(window.__stopX){window.__stopX();window.__stopX=null}}
-function openSheet(title,html,after){$('#msheet').innerHTML='<div class="grab"></div><div class="mh"><h3>'+title+'</h3><button class="x" id="mx" aria-label="إغلاق">'+I.x+'</button></div><div id="mb" style="margin-top:12px">'+html+'</div>';$('#mx').onclick=closeAll;$('#msheet').classList.add('show');$('#back').classList.add('show');$('#msheet').scrollTop=0;if(after)after($('#mb'))}
+function openSheet(title,html,after){$('#msheet').innerHTML='<div class="grab"></div><div class="mh"><h3>'+title+'</h3><button class="x" id="mx" aria-label="إغلاق">'+I.close+'</button></div><div id="mb" style="margin-top:12px">'+html+'</div>';$('#mx').onclick=closeAll;$('#msheet').classList.add('show');$('#back').classList.add('show');$('#msheet').scrollTop=0;if(after)after($('#mb'))}
 function drawerHtml(){var L=[['home','الرئيسية','#/'],['cal','التفاصيل','go:details'],['heart','الحكاية','go:story'],['star','عالم التجارب','go:exp'],['heart','دفتر التهاني','go:wishes'],['chk','تأكيد الحضور','#/rsvp'],['clock','ردودي والكود','#/track'],['pin','الإدارة','#/admin']];return L.map(function(l){return '<a href="'+(l[2].indexOf('go:')===0?'#/':l[2])+'" data-go="'+(l[2].indexOf('go:')===0?l[2].slice(3):'')+'">'+I[l[0]]+l[1]+'</a>'}).join('')}
 /* ---------- HOME ---------- */
 var EXP=[
