@@ -515,7 +515,8 @@ footer .envagain{background:none;border:0;color:var(--gold);font-family:var(--di
 #env .skip{top:56px;z-index:9}
 #env .efront{bottom:calc(78vh * 0.27);color:#a9854c;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 #env .estage{z-index:1}
-#env .ecardwrap{z-index:3}
+#env .ecardwrap{z-index:3;visibility:hidden}
+#env.open .ecardwrap{visibility:visible}
 .wanote{font-size:13px;color:var(--ink2,#5b6472);margin:10px 0 0;line-height:1.9}
 .walink{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(180,140,70,.45);padding-bottom:1px;white-space:nowrap}
 /* main 3:57 — card must stay in the mouth, skip plain, kill stray top rule */
@@ -583,7 +584,7 @@ footer{background:#080b11;color:var(--muted)}
 .hnav{display:none!important}
 /* main 4:10 fixes */
 .hero .hdate{color:#fff7e6!important;font-weight:700!important;font-size:17.5px!important;text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.6)!important;letter-spacing:.04em}
-.hcta .btn.ghost,.hero .btn.ghost{outline:0!important;box-shadow:inset 0 0 0 1px rgba(216,189,133,.55)!important;background:rgba(10,14,22,.35)!important;color:#f3e8d2!important;backdrop-filter:blur(6px)}
+.hcta .btn.ghost,.hero .btn.ghost{outline:0!important;box-shadow:none!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-bottom:1px solid rgba(216,189,133,.7)!important;border-radius:0!important;padding:2px 2px 6px!important;color:#f3e8d2!important}
 .hcta .btn{outline:0!important}
 
 .wcount{direction:rtl;unicode-bidi:normal}
@@ -686,7 +687,7 @@ return topbar(true)+
 '<div class="hero">'+ART.hero()+'<div class="hshade"></div><div class="hin"><span class="kind">بسم الله الرحمن الرحيم</span><p class="hi en" id="hi">The Wedding Of</p><h1>كريم &amp; مها</h1><p class="engl en">Kareem &amp; Maha</p><p class="hdate">السبت ١٣ مارس ٢٠٢٧</p></div><div class="hcta"><button class="btn gold" data-nav="#/rsvp">'+I.chk+'أكّد حضورك</button><button class="btn ghost" data-go="story">شوف الحكاية</button></div><div class="scrollh">اسحب لتحت</div></div>'+
 '<div class="sheet enter">'+
 '<div class="cdwrap"><div class="cd" id="cd"></div><p class="cdn" id="cdn">العدّ التنازلي لحد يوم الفرح</p></div>'+
-'<section class="inv"><p class="inv-lead">بكل الحب والفرح</p><p class="inv-lead2">يتشرّف كلٌّ من</p><p class="inv-dad">السيد طارق محمد مرزوق<small>والد العريس</small></p><span class="inv-amp">&amp;</span><p class="inv-dad">السيد المهندس عبد الله عبد المنعم<small>والد العروسة</small></p><p class="inv-body">بأن يدعوكم لحضور حفل زفاف نجليهما</p><p class="inv-names">كريم &amp; مها</p><p class="inv-body">وذلك يوم السبت ١٣ مارس ٢٠٢٧ بمشيئة الله تعالى</p></section>'+
+'<section class="inv"><p class="inv-lead">بكل الحب والفرح</p><p class="inv-lead2">يتشرّف كلٌّ من</p><p class="inv-dad">السيد طارق محمد مرزوق<small>والد العريس</small></p><span class="inv-amp">&amp;</span><p class="inv-dad">السيد عبد الله عبد المنعم<small>والد العروسة</small></p><p class="inv-body">بأن يدعوكم لحضور حفل زفاف نجليهما</p><p class="inv-names">كريم &amp; مها</p><p class="inv-body">وذلك يوم السبت ١٣ مارس ٢٠٢٧ بمشيئة الله تعالى</p></section>'+
 '<section class="verse"><p class="vtext">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p><p class="vsrc">سورة الروم</p></section>'+
 
 '<section id="details"><p class="eyebrow en">Save the Date</p><h2 class="h2">تفاصيل الفرح</h2><p class="dlead">يسعدنا ويشرفنا حضوركم لمشاركتنا أجمل لحظات عمرنا</p><div class="dgrid">'+
