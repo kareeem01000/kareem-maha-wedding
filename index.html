@@ -831,7 +831,7 @@ var SRC=['bgm.js'],loaded=false,loading=false,a=null;
 function isMuted(){try{return sessionStorage.getItem('bgmMute')==='1'}catch(e){return false}}
 function paint(){var b=document.getElementById('bgmb');if(!b)return;b.textContent=isMuted()?'الصوت مقفول':'الصوت';b.setAttribute('aria-pressed',isMuted()?'true':'false')}
 window.bgmPaint=paint;window.__bgmStart=function(){try{unlock(true)}catch(e){}};
-function mkBlob(){try{var s=(window.BGM1||'')+(window.BGM2||'')+(window.BGM3||'');if(!s)return null;var bin=atob(s),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}))}catch(e){return null}}
+function mkBlob(){try{var s=(window.BGM1||'')+(window.BGM2||'')+(window.BGM3||'');if(!s)return null;var bin=atob(s),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u8],{type:'audio/mp4'}))}catch(e){return null}}
 function load(cb){if(loaded){cb();return}if(loading)return;loading=true;var i=0;(function next(){if(i>=SRC.length){loaded=true;loading=false;cb();return}var sc=document.createElement('script');sc.src=SRC[i++];sc.onload=next;sc.onerror=function(){loading=false};document.head.appendChild(sc)})()}
 function stopListen(){['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.removeEventListener(ev,unlock,true)})}
 function unlock(force){
