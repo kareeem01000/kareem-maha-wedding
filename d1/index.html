@@ -588,9 +588,10 @@ footer p{margin:0;font-size:11px;line-height:2.1}
 }
 
 /* ===== variant 1 ===== */
-:root{
-  --display:'Amiri',serif;--body:'Tajawal',sans-serif;--en:'Cormorant Garamond',serif;
-}
+.cdwrap::before,.cdwrap::after,.hero::before,.hero::after{display:none!important;background:none!important}
+.archimg{background-size:contain!important;background-repeat:no-repeat!important;background-position:50% 50%!important;height:auto!important}
+.hero .ph{background-size:cover!important}:root{--display:'Amiri',serif;--body:'Tajawal',sans-serif;--en:'Cormorant Garamond',serif}
+.archimg{aspect-ratio:3/4;width:min(92vw,404px)}
 </style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
