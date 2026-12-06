@@ -588,39 +588,40 @@ footer p{margin:0;font-size:11px;line-height:2.1}
 }
 
 /* ===== variant 9 ===== */
-:root{
+.cdwrap::before,.cdwrap::after,.hero::before,.hero::after{display:none!important;background:none!important}
+.archimg{background-size:contain!important;background-repeat:no-repeat!important;background-position:50% 50%!important;height:auto!important}
+.hero .ph{background-size:cover!important}:root{
   --paper:#f0ecdd;--paper2:#f7f3e7;--paper3:#e5dfc9;
   --ink:#2b2a1a;--ink2:#4b4a30;--muted:#7c7a58;
   --navy:#3f402a;--navy2:#4a4a2f;
   --gold:#9c6b3a;--gold-ink:#754c26;--gold-l:#c9a173;--gold-pale:#e9d7bd;
   --line:#d8d2b8;--line2:#bcb696;
-  --display:'Reem Kufi',sans-serif;--body:'Rubik',sans-serif;--en:'Cormorant Garamond',serif;
-  --r:0px;
-}
+  --display:'Reem Kufi',sans-serif;--body:'Rubik',sans-serif;--en:'Cormorant Garamond',serif;--r:0px}
 body{background:var(--paper)}
-body::before{opacity:.22;mix-blend-mode:multiply}
-.hero{height:auto;min-height:0;background:var(--navy);padding:0}
-.hero .ph{position:absolute;inset:0;opacity:.3;filter:sepia(.3)}
-.hshade{background:linear-gradient(180deg,rgba(63,64,42,.5),rgba(63,64,42,.92))}
-.archwrap{position:relative;width:auto;max-width:none;margin:0;padding:52px 22px 40px;display:block}
-.archimg{display:none}
-.hin{position:static;text-align:center;border-top:1px solid rgba(201,161,115,.5);border-bottom:1px solid rgba(201,161,115,.5);padding:26px 0}
+body::before{opacity:.22}
+.hero{background:var(--paper);height:auto;min-height:0;padding:0;display:block}
+.hero .ph{display:none}
+.hshade{display:none}
+.archwrap{position:static;width:auto;max-width:none;margin:0;padding:0;display:block;transform:none;inset:auto}
+.archimg{width:100%;aspect-ratio:5/4;margin:0;background-color:var(--paper3);border-bottom:1px solid var(--line2)}
+.hin{position:static;inset:auto;transform:none;margin:0;padding:26px 22px;text-align:center;border-top:3px double var(--gold);border-bottom:3px double var(--gold);background:var(--navy)}
 .hin .kind{font-size:10px;letter-spacing:.4em;color:var(--gold-l)}
-.hin h1{font-family:var(--display);font-size:clamp(32px,9vw,44px);color:#f7f3e7;margin:14px 0 6px;letter-spacing:.04em}
-.hin .engl{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(247,243,231,.6)}
-.hin .hdate{font-size:11px;letter-spacing:.3em;color:var(--gold-l);margin-top:14px}
-.hcta{position:static;margin:26px 0 0;padding:0;display:flex;gap:10px;justify-content:center}
+.hin h1{font-family:var(--display);font-size:clamp(32px,9.5vw,44px);color:#f7f3e7;margin:12px 0 6px;letter-spacing:.04em}
+.hin .engl{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(247,243,231,.62)}
+.hin .hdate{font-size:11px;letter-spacing:.3em;color:var(--gold-l);margin-top:12px}
+.hcta{position:static;margin:0;padding:18px 22px;display:flex;gap:10px;justify-content:center;background:var(--paper3);border-bottom:1px solid var(--line2)}
 .hcta .btn{border-radius:0;font-size:12px;letter-spacing:.1em}
 .hcta .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
-.hcta .btn.ghost{border-color:rgba(247,243,231,.4);color:#f7f3e7}
+.hcta .btn.ghost{border-color:var(--line2);color:var(--ink2)}
 .scrollh{display:none}
-.cdwrap{background:var(--paper3);padding:26px 22px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.cdn{text-align:right;font-size:10px;letter-spacing:.3em;color:var(--muted)}
-.cd{display:flex;flex-direction:column;gap:0;max-width:none;margin-top:12px;border-top:1px solid var(--line2)}
-.cd>div{display:flex;align-items:baseline;justify-content:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cdwrap{background:var(--paper);padding:24px 22px;border-bottom:1px solid var(--line2)}
+.cdn{text-align:right;font-size:9px;letter-spacing:.34em;color:var(--muted)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);max-width:none;margin-top:12px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.cd>div{padding:14px 2px;text-align:center;border-inline-start:1px solid var(--line)}
+.cd>div:first-child{border:0}
 .cd>div+div::before{display:none}
-.cd b{font-family:var(--display);font-size:clamp(26px,7.5vw,32px);color:var(--ink);min-width:2.6em;text-align:left}
-.cd span{font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.cd b{font-family:var(--display);font-size:clamp(22px,6.8vw,28px);color:var(--ink)}
+.cd span{font-size:9px;letter-spacing:.16em;color:var(--muted)}
 .sheet{background:var(--paper)}
 .inv{padding:38px 22px;text-align:center}
 .inv-dad{font-family:var(--display);color:var(--ink)}
@@ -633,7 +634,7 @@ body::before{opacity:.22;mix-blend-mode:multiply}
 .verse{background:var(--navy);color:#f7f3e7;padding:32px 22px;margin:24px 0}
 .vtext{color:#f7f3e7;font-family:var(--display)}
 .bar .btn.gold{background:var(--navy);color:var(--gold-l);border-radius:0}
-.hero .ph{filter:sepia(.85) hue-rotate(25deg) saturate(.5) brightness(.7)}</style></head><body>
+</style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
 <noscript><p style="padding:30px;text-align:center">الدعوة محتاجة JavaScript علشان تشتغل.</p></noscript>
