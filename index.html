@@ -181,6 +181,106 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
 .dbtns a{flex:1;text-align:center;padding:13px;border-radius:999px;font-size:12.5px}
 .dbtns a.gold{background:var(--gold);color:#0b1020;font-weight:700}
 .dbtns a.line{border:1px solid rgba(201,165,94,.45)}
+/* ---------- additions ---------- */
+.bism{font-family:'Amiri',serif;font-size:13px;color:#cdbb95;letter-spacing:.02em;margin:0 0 18px;opacity:.92}
+.hero .pills{display:flex;gap:9px;justify-content:center;margin:24px auto 0;direction:rtl}
+.hero .pills a{padding:11px 20px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+ border:1px solid rgba(201,165,94,.5);color:#f0e6d2;background:rgba(9,14,26,.42);backdrop-filter:blur(8px)}
+.hero .pills a.solid{background:rgba(201,165,94,.94);border-color:transparent;color:#0b1020;font-weight:700}
+.sub2{font-size:13px;line-height:2;color:#bdb19a;margin:6px 0 0;text-align:center}
+
+/* story timeline */
+.tl{list-style:none;padding:0;margin:26px 0 0;position:relative}
+.tl:before{content:'';position:absolute;top:6px;bottom:6px;right:9px;width:1px;
+ background:linear-gradient(180deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
+.tl li{position:relative;padding:0 30px 22px 0;text-align:right}
+.tl li:before{content:'';position:absolute;top:7px;right:5px;width:9px;height:9px;border-radius:50%;
+ background:#0b1020;border:1px solid var(--gold);box-shadow:0 0 0 3px rgba(201,165,94,.1)}
+.tl .yr{display:inline-block;font-size:9px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
+.tl b{display:block;font-family:'Amiri',serif;font-weight:400;font-size:20px;color:#f6ecd6;line-height:1.5}
+.tl i{display:block;font-style:normal;font-size:11px;letter-spacing:.06em;color:#9c9078;margin:3px 0 6px}
+.tl p{margin:0;font-size:13px;line-height:1.95;color:#c8bca5}
+.live{margin:22px auto 0;text-align:center;font-size:13.5px;line-height:2.2;color:#d8ccb4}
+.live b{color:var(--gold-soft);font-weight:700;font-variant-numeric:tabular-nums}
+.live .sm{display:block;font-size:12px;color:#a89b83;margin-top:6px}
+
+/* constellation */
+.skywrap{position:relative;margin:20px auto 0;max-width:560px;border:1px solid var(--line);border-radius:18px;
+ overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#0d1a33,#070b14 70%);aspect-ratio:4/3}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.gbtn{display:block;max-width:330px;margin:22px auto 0;text-align:center;padding:15px;border-radius:999px;
+ font-size:13.5px;background:linear-gradient(135deg,var(--gold),#dcbc7c);color:#0b1020;font-weight:700;
+ box-shadow:0 16px 40px rgba(201,165,94,.22)}
+
+/* venue gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.gal .gi{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:14px;
+ overflow:hidden;aspect-ratio:3/4;background:#0b1120}
+.gal .gi:first-child{grid-column:span 2;aspect-ratio:16/10}
+.gal .gi span{position:absolute;inset:0;background-position:center;background-size:cover;transition:transform .6s ease}
+.gal .gi:active span{transform:scale(1.03)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(4,7,13,.94);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:86vh;border-radius:14px;border:1px solid var(--line)}
+.lb .lbx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;width:38px;height:38px;
+ border-radius:50%;border:1px solid rgba(201,165,94,.4);color:#e6d8bb;display:grid;place-items:center;font-size:15px}
+
+/* wishes */
+.wcard{border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+ background:linear-gradient(160deg,rgba(22,30,48,.72),rgba(10,15,26,.9))}
+.wcard label{display:block;font-size:9px;letter-spacing:.3em;color:var(--gold);margin:0 0 8px}
+.wcard input,.wcard textarea,.rsvp input,.rsvp select{width:100%;background:rgba(255,255,255,.045);
+ border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:var(--ivory);
+ font-family:inherit;font-size:13.5px;line-height:1.7}
+.wcard textarea{min-height:86px;resize:vertical;margin-top:2px}
+.wcard input::placeholder,.wcard textarea::placeholder,.rsvp input::placeholder{color:#7b7565}
+.wcard .cnt{text-align:left;font-size:10.5px;color:#8a8371;margin:6px 2px 0;direction:ltr}
+.wbtn{display:block;width:100%;margin:14px 0 0;padding:14px;border-radius:999px;font-size:13.5px;font-weight:700;
+ background:rgba(201,165,94,.94);color:#0b1020;border:0}
+.wtop{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px;gap:10px}
+.wtop .c{font-size:12px;color:#c3b79d}
+.wtop button{font-size:11.5px;color:var(--gold-soft);border:1px solid rgba(201,165,94,.4);
+ border-radius:999px;padding:7px 13px}
+.wall{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.wall li{border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:13px 15px;
+ background:rgba(255,255,255,.035);font-size:13px;line-height:1.9;color:#d3c7b0}
+.wall li b{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--gold-soft);font-weight:500;margin-bottom:5px}
+
+/* share */
+.sharegrid{display:flex;flex-direction:column;gap:12px;margin:22px 0 0}
+.sbox{border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center;
+ background:linear-gradient(160deg,rgba(22,30,48,.66),rgba(10,15,26,.9))}
+.sbox .k{font-size:9px;letter-spacing:.34em;color:var(--gold);margin:0 0 6px}
+.sbox .t{font-family:'Amiri',serif;font-size:18px;color:#f6ecd6;margin:0 0 4px}
+.sbox .d{font-size:11.5px;color:#a99c84;line-height:1.8;margin:0 0 12px}
+.sbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sbtns a,.sbtns button{padding:10px 15px;border-radius:999px;font-size:12px;border:1px solid rgba(201,165,94,.45);color:#efe4ce}
+.sbtns .gld{background:var(--gold);border-color:transparent;color:#0b1020;font-weight:700}
+.qr{display:block;width:min(58vw,190px);margin:6px auto 0;background:#f7f0e2;padding:10px;border-radius:12px}
+.qr img{display:block;width:100%;height:auto}
+
+/* ticket */
+.tkprev{margin:20px auto 0;max-width:340px;min-height:120px;border:1px dashed rgba(201,165,94,.35);
+ border-radius:16px;display:grid;place-items:center;padding:10px;color:#7d7767;font-size:11.5px}
+.tkprev img{width:100%;height:auto;border-radius:12px;display:block}
+.tkprev.has{border-style:solid;padding:0;border:0}
+.tkdl{display:block;max-width:300px;margin:16px auto 0;text-align:center;padding:14px;border-radius:999px;
+ font-size:13px;font-weight:700;background:var(--gold);color:#0b1020}
+.tkdl.off{opacity:.35;pointer-events:none}
+
+/* rsvp form */
+.rform{text-align:right;margin:6px 0 0;display:flex;flex-direction:column;gap:14px}
+.rform .f label{display:block;font-size:9px;letter-spacing:.3em;color:var(--gold);margin:0 0 8px}
+.rform .opts{display:flex;gap:8px}
+.rform .opts label{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 8px;
+ border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:12.5px;color:#d5c9b2;
+ letter-spacing:0;cursor:pointer}
+.rform .opts input{position:absolute;opacity:0;pointer-events:none}
+.rform .opts label.on{background:rgba(201,165,94,.16);border-color:rgba(201,165,94,.7);color:#f6ecd6}
+.rform .ok{font-size:12px;color:#a9d6a9;line-height:1.9;text-align:center;margin:0}
+.rsvp .go{display:block;width:100%;padding:16px;border-radius:999px;font-size:14px;font-weight:700;
+ background:linear-gradient(135deg,var(--gold),#dcbc7c);color:#0b1020;box-shadow:0 16px 40px rgba(201,165,94,.22);border:0}
+
 @media (prefers-reduced-motion:reduce){
  .hero .shot{animation:none}
  .rv{transition:none;opacity:1;transform:none}
@@ -200,6 +300,7 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
   <div class="veil"></div><div class="grain"></div>
   <canvas id="snow"></canvas>
   <div class="head">
+    <p class="bism up">بسم الله الرحمن الرحيم</p>
     <div class="top"><div class="t en up">The Wedding Of</div><span class="hair up a2"></span></div>
     <h1 class="up a2">كريم <span class="amp">&amp;</span> مها</h1>
     <p class="names-en en up a3">Kareem &amp; Maha</p>
@@ -212,7 +313,8 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
       <div><b id="m">—</b><span>دقيقة</span></div>
       <div><b id="s">—</b><span>ثانية</span></div>
     </div>
-    <div class="cue up a4"><i></i>اسحب لتفاصيل الفرح</div>
+    <div class="pills up a4"><a class="solid" href="#rsvp">تأكيد الحضور</a><a href="#details">تفاصيل الفرح</a></div>
+    <div class="cue up a4"><i></i>اكتشف المزيد ↓</div>
   </div>
 </header>
 
@@ -241,11 +343,13 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
   </div>
 </section>
 
-<section class="details">
+<section class="details" id="details">
+  <div class="chap" style="position:static;text-align:right;padding:0 24px 8px">٠٣</div>
   <div class="head">
     <p class="eyebrow en rv">Save The Date</p>
     <h2 class="rv d1">تفاصيل الفرح</h2>
     <span class="hair rv d1"></span>
+    <p class="sub2 rv d2" style="max-width:330px;margin:16px auto 0">يسعدنا ويشرّفنا حضوركم لمشاركتنا أجمل لحظات عمرنا</p>
   </div>
   <div class="rail" id="rail">
     <article class="card">
@@ -266,32 +370,177 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
     </article>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  <div style="padding:0 24px;text-align:center">
+    <p class="note" style="max-width:420px;margin:0 auto">القاعة جوه مركز شباب الخارجة (الساحة)، الخارجة — الوادي الجديد. قدام المبنى فيه أماكن انتظار للعربيات، ولو محتاج مساعدة في الطريق كلّمنا على واتساب.</p>
+    <div class="sbtns" style="margin-top:16px"><a id="dirBtn" href="#" class="gld">اتجه للقاعة ↗</a><a id="mapBtn2" href="#">عرض على الخريطة ↗</a></div>
+  </div>
 </section>
 
-<section class="rsvp">
+<section class="block story" id="story">
+  <div class="chap">٠٤</div>
+  <p class="eyebrow en rv">Our Story</p>
+  <h2 class="rv d1">حكايتنا</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">كل حكاية حب بتبدأ بلحظة… ودول كانوا أجمل لحظاتنا</p>
+  <ol class="tl">
+    <li class="rv"><span class="yr">٢٠٢٦</span><b>أول لقاء</b><i>٢٤ يوليو ٢٠٢٦</i>
+      <p>أول مرة نتقابل فيها، وقلوبنا عرفت إن دي بداية حاجة كبيرة.</p></li>
+    <li class="rv d1"><span class="yr">٢٠٢٦</span><b>الخطوبة</b><i>١٠ سبتمبر ٢٠٢٦</i>
+      <p>اليوم اللي قلنا فيه أيوة، وبدأنا نحلم سوا بليلة العمر.</p></li>
+    <li class="rv d2"><span class="yr">٢٠٢٧</span><b>ليلة العمر</b><i>١٣ مارس ٢٠٢٧</i>
+      <p>الميعاد اللي بنستناه بكل شوق، وبيكتمل بحضوركم الغالي.</p></li>
+  </ol>
+  <p class="live rv">قلوبنا معًا منذ <b id="sinceD">—</b> يوم… وباقي <b id="leftD">—</b> يوم على ليلة العمر
+    <span class="sm">وكل يوم بيزيد الحب ويقرّبنا من الفرحة اللي بتكتمل بحضوركم</span></p>
+</section>
+
+<section class="block constel" id="constel">
+  <div class="chap">٠٥</div>
+  <p class="eyebrow en rv">Our Constellation</p>
+  <h2 class="rv d1">نجوم بتتجمّع… وبتكوّن اسمينا</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">كل نجمة من دول نقطة في حكايتنا… ولما بتتجمّع، بتكوّن K &amp; M</p>
+  <div class="skywrap rv"><canvas id="sky"></canvas></div>
+  <p class="sub2 rv">اتفرج على النجوم وهي بتتجمّع… وقول لحد تحب يبعتلكم رسالة من قلبه</p>
+  <a class="gbtn rv d1" id="starShare" href="#">ابعت الدعوة لحد تحبه</a>
+</section>
+
+<section class="block venue" id="venue">
+  <div class="chap">٠٦</div>
+  <p class="eyebrow en rv">The Venue</p>
+  <h2 class="rv d1">قاعة اللؤلؤة</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">قاعة اللؤلؤة — مركز شباب الخارجة (الساحة)، الوادي الجديد. اضغط على أي صورة لتكبيرها.</p>
+  <div class="gal rv">
+    <button class="gi" data-k="a" aria-label="صورة"><span></span></button>
+    <button class="gi" data-k="b" aria-label="صورة"><span></span></button>
+    <button class="gi" data-k="c" aria-label="صورة"><span></span></button>
+  </div>
+</section>
+
+<div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="إغلاق">✕</button><img id="lbImg" alt=""></div>
+
+
+<section class="block wishes" id="wishes">
+  <div class="chap">٠٧</div>
+  <p class="eyebrow en rv">Wishes Wall</p>
+  <h2 class="rv d1">حائط الأمنيات</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">اكتب كلمة حلوة للعروسين… وهتتشال على حائط فرحتنا وتشوفها كل الناس</p>
+  <div class="wcard rv">
+    <label class="en">اسمك</label>
+    <input id="wName" maxlength="40" placeholder="اسمك">
+    <label class="en" style="margin-top:14px">أمنيتك أو رسالتك للعروسين</label>
+    <textarea id="wText" maxlength="240" placeholder="اكتب أمنيتك من قلبك…"></textarea>
+    <div class="cnt"><span id="wCnt">٠</span> / ٢٤٠</div>
+    <button class="wbtn" id="wAdd">ثبّت أمنيتك على الحائط ❤</button>
+  </div>
+  <div class="wtop">
+    <span class="c"><b id="wCount">—</b> أمنية على الحائط</span>
+    <button id="wRefresh">تحديث ↻</button>
+  </div>
+  <ul class="wall" id="wall"></ul>
+  <p class="note">أمنياتك بتتحفظ على جهازك بس، ومش بتتبعت لحد. عايز تبعتها للعروسين؟ ابعتھا على واتساب.</p>
+</section>
+
+<section class="block share" id="share">
+  <div class="chap">٠٨</div>
+  <p class="eyebrow en rv">Save &amp; Share</p>
+  <h2 class="rv d1">احفظ الموعد وشارك الفرحة</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">ضيف الفرح في تقويمك، وابعت الدعوة لأصحابك وحبايبك</p>
+  <div class="sharegrid">
+    <div class="sbox rv">
+      <p class="k en">Calendar</p>
+      <p class="t">أضف للتقويم</p>
+      <p class="d">هيفضل محفوظ عندك ومش هتنسى اليوم بإذن الله</p>
+      <div class="sbtns">
+        <a class="gld" id="shGcal" href="#">Google Calendar</a>
+        <a id="shIcs" href="#" download="kareem-maha.ics">Apple - Outlook</a>
+      </div>
+    </div>
+    <div class="sbox rv d1">
+      <p class="k en">Share</p>
+      <p class="t">شارك الدعوة</p>
+      <p class="d">ابعت اللينك لكل اللي تحبهم يشاركونا فرحتنا</p>
+      <div class="sbtns">
+        <a class="gld" id="shWa" href="#">واتساب</a>
+        <button id="shCopy">انسخ اللينك</button>
+      </div>
+    </div>
+    <div class="sbox rv d2">
+      <p class="k en">QR</p>
+      <p class="t">QR code للدعوة</p>
+      <p class="d">امسح الكود بكاميرا الموبايل</p>
+      <div class="qr"><img id="qrImg" alt="QR code للدعوة"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block ticket" id="ticket">
+  <div class="chap">٠٩</div>
+  <p class="eyebrow en rv">Your Ticket</p>
+  <h2 class="rv d1">تذكرة الدعوة</h2>
+  <span class="hair rv d1"></span>
+  <p class="lead rv d2" style="margin-top:18px">اكتب اسمك… واعمل تذكرتك الخاصة لليلة العمر وحمّلها</p>
+  <div class="wcard rv">
+    <label class="en">اسمك كما تحب يظهر في التذكرة</label>
+    <input id="tkName" maxlength="40" placeholder="اسمك">
+    <button class="wbtn" id="tkMake">اعمل تذكرتي</button>
+  </div>
+  <div class="tkprev" id="tkPrev">التذكرة هتظهر هنا</div>
+  <a class="tkdl off" id="tkDl" href="#" download="kareem-maha-ticket.png">حمّل التذكرة</a>
+</section>
+<section class="rsvp" id="rsvp">
+  <div class="chap" style="position:static;text-align:right;margin-bottom:10px">١٠</div>
   <p class="eyebrow en rv">RSVP</p>
-  <h2 class="rv d1">يشرفنا حضورك</h2>
-  <p class="sub rv d2">قولنا هتيجي ولا لأ علشان نجهز لك مكانك، والرسالة بتوصلنا على واتساب على طول.</p>
-  <div class="cta rv d2">
-    <a class="p" id="waBtn" href="#">أكّد حضورك على واتساب</a>
-    <a class="g" id="shareBtn" href="#">شارك الدعوة</a>
+  <h2 class="rv d1">تأكيد الحضور</h2>
+  <p class="sub rv d2">من فضلك اكتب اسمك واختار لو هتحضر، عشان نجهزلك مكانك على أحسن وجه</p>
+  <div class="rform rv d2">
+    <div class="f">
+      <label class="en">الاسم بالكامل</label>
+      <input id="rsName" maxlength="60" placeholder="اسمك">
+    </div>
+    <div class="f">
+      <label class="en">هتحضر معانا؟</label>
+      <div class="opts" id="rsOpts">
+        <label class="on"><input type="radio" name="rs" value="yes" checked>أكيد هحضر بإذن الله</label>
+        <label><input type="radio" name="rs" value="no">للأسف مش هقدر أحضر</label>
+      </div>
+    </div>
+    <div class="f">
+      <label class="en">عدد الأفراد الحاضرين معك</label>
+      <select id="rsGuests">
+        <option value="1">فرد واحد</option>
+        <option value="2">فردين</option>
+        <option value="3">٣ أفراد</option>
+        <option value="4">٤ أفراد</option>
+        <option value="5">٥ أفراد</option>
+        <option value="6">٦ أفراد وأكتر</option>
+      </select>
+    </div>
+    <div class="f">
+      <label class="en">رسالة للعروسين (اختياري)</label>
+      <textarea id="rsMsg" maxlength="240" placeholder="كلمة من قلبك…" style="width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:var(--ivory);font-family:inherit;font-size:13.5px;line-height:1.7;min-height:80px;resize:vertical"></textarea>
+    </div>
+    <button class="go" id="rsGo">إرسال التأكيد</button>
+    <p class="ok" id="rsOk" hidden></p>
   </div>
-  <div class="wish rv d3">
-    <label class="en">Your Wish</label>
-    <div class="row"><input id="wishIn" maxlength="120" placeholder="اكتب تهنئتك للعروسين…"><button id="wishAdd">أضف</button></div>
-    <ul class="wlist" id="wlist"></ul>
-    <p class="note">تهانيك بتتحفظ على جهازك بس، ومش بتتبعت لحد. لو عايز تبعتها للعروسين ابعتھا على واتساب.</p>
-  </div>
+  <p class="note">التأكيد بيتبعت على واتساب العروسين على طول، وبيتحفظ نسخة على جهازك.</p>
 </section>
 
 <footer>
-  <div class="sig">كريم &amp; مها · ١٣ مارس ٢٠٢٧</div>
-  قاعة اللؤلؤة · الخارجة، الوادي الجديد<br>
-  الصور: Joey Florencio · Elias Tigiser · Pexels (ترخيص Pexels المجاني)
+  <div class="sig">Kareem &amp; Maha — يسعدنا حضوركم</div>
+  13 مارس 2027 — كل الحب والامتنان لحضوركم الغالي<br>
+  <a href="#wishes" style="color:var(--gold-soft)">اكتب أمنيتك ❀❤</a><br>
+  <span style="display:block;margin-top:14px">قاعة اللؤلؤة · الخارجة، الوادي الجديد</span>
+  <span style="display:block;margin-top:8px">الصور: Joey Florencio · Elias Tigiser · Pexels (ترخيص Pexels المجاني)</span>
 </footer>
+
 
 <div class="dock">
   <button id="openDrawer" class="solid">التفاصيل</button>
+  <button onclick="document.getElementById('wishes').scrollIntoView({behavior:'smooth'})">أمنيتك ❀</button>
   <button id="soundToggle" type="button" aria-pressed="false">تشغيل الصوت</button>
 </div>
 
@@ -331,10 +580,12 @@ var CFG = {
 var WA='https://wa.me/'+CFG.whatsapp;
 document.getElementById('calBtn').href=CFG.gcal;
 document.getElementById('dCal').href=CFG.gcal;
+document.getElementById('dirBtn').href=CFG.maps;
+document.getElementById('mapBtn2').href=CFG.maps;
 document.getElementById('mapBtn').href=CFG.maps;
 document.getElementById('dMap').href=CFG.maps;
-document.getElementById('waBtn').href=WA+'?text='+encodeURIComponent('أكّد حضورك لفرح كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة');
-document.getElementById('shareBtn').href='https://wa.me/?text='+encodeURIComponent('تعالوا نفرح مع كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة، الوادي الجديد');
+var _waBtn=document.getElementById('waBtn'); if(_waBtn)_waBtn.href=WA+'?text='+encodeURIComponent('أكّد حضورك لفرح كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة');
+var _shareBtn=document.getElementById('shareBtn'); if(_shareBtn)_shareBtn.href='https://wa.me/?text='+encodeURIComponent('تعالوا نفرح مع كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة، الوادي الجديد');
 
 /* ---------- editable text placeholders ---------- */
 (function(){
@@ -467,21 +718,6 @@ document.getElementById('shareBtn').href='https://wa.me/?text='+encodeURICompone
  },{passive:true});
 })();
 
-/* ---------- wishes (device only) ---------- */
-(function(){
- var KEY='km_wishes_v1', list=document.getElementById('wlist'), inp=document.getElementById('wishIn');
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
- function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
- function render(){
-   var a=load(); list.innerHTML='';
-   a.slice(-6).reverse().forEach(function(t){var li=document.createElement('li');li.textContent=t;list.appendChild(li)});
- }
- document.getElementById('wishAdd').onclick=function(){
-   var v=inp.value.trim(); if(!v)return;
-   var a=load(); a.push(v); save(a); inp.value=''; render();
- };
- render();
-})();
 </script>
 <script src="music0.js"></script><script src="music1.js"></script><script src="music2.js"></script>
 <audio id="weddingAudio" preload="auto" loop playsinline webkit-playsinline></audio>
@@ -501,6 +737,282 @@ document.getElementById('shareBtn').href='https://wa.me/?text='+encodeURICompone
  document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();});
  paint();
 })();
+</script>
+<script>
+/* ---------- additions: story numbers, constellation, gallery, wishes, share, ticket, rsvp ---------- */
+var QRURL = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMjgwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmN2YwZTIiIGQ9Ik0wIDBoMzV2MzVoLTM1eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzBiMTAyMCIgZD0iTTEgMS41aDdtMiAwaDNtMSAwaDFtMiAwaDZtMSAwaDFtMiAwaDdtLTMzIDFoMW01IDBoMW01IDBoNm0zIDBoMm0zIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTEgMGg2bTMgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgxbTEgMGgybTEgMGg1bTMgMGgybTMgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTI1IDFoMW0xIDBoM20xIDBoMm01IDBoM20tMjQgMWgxbTEgMGg1bTIgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTQgMGgxbTEgMGgxbTEgMGg1bS0zMSAxaDFtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMyAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDRtLTMyIDFoNG0xIDBoNG0xIDBoMW0zIDBoMW0yIDBoMW0yIDBoMm0yIDBoMm0xIDBoMW0xIDBoMm0tMzEgMWgybTEgMGgxbTMgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTQgMGgxbTMgMGgxbTIgMGg0bS0zMiAxaDFtMiAwaDZtMSAwaDNtNSAwaDFtMyAwaDFtMiAwaDFtMSAwaDNtLTMwIDFoM20yIDBoMW0xIDBoMW0yIDBoMm0yIDBoNG01IDBoMW0yIDBoMW0zIDBoM20tMzAgMWg0bTEgMGgzbTIgMGgybTMgMGgxbTEgMGgzbTIgMGgybTQgMGgxbS0zMiAxaDFtMSAwaDJtMSAwaDFtMiAwaDJtMSAwaDFtNCAwaDFtMiAwaDRtMiAwaDJtMSAwaDNtLTMxIDFoMW00IDBoM20xIDBoMm0xIDBoMW00IDBoMW0xIDBoMm0yIDBoM20xIDBoMm0zIDBoMW0tMzEgMWgxbTEgMGgybTQgMGgzbTQgMGgxbTEgMGgxbTEgMGgzbTIgMGgybTEgMGgybTEgMGgxbS0zMiAxaDFtMSAwaDFtMiAwaDFtMiAwaDNtMyAwaDFtMSAwaDFtMyAwaDJtMSAwaDFtMiAwaDJtMSAwaDJtLTI5IDFoMW0xIDBoMW0xIDBoNm00IDBoMm0yIDBoMW0xIDBoM20xIDBoNm0tMzIgMWg0bTEgMGgxbTIgMGgxbTMgMGg0bTUgMGgxbTEgMGgybTEgMGgzbTIgMGgxbS0zMyAxaDFtMyAwaDJtMiAwaDFtMiAwaDFtMSAwaDNtMiAwaDJtMSAwaDFtMSAwaDJtMSAwaDJtMSAwaDJtMSAwaDFtLTMzIDFoMW0yIDBoMW0xIDBoNW0yIDBoMm0xIDBoMm0zIDBoMm00IDBoMW0yIDBoM20tMzIgMWgxbTcgMGgxbTMgMGgxbTIgMGgxbTIgMGg0bTIgMGgzbTEgMGg1bS0zMyAxaDFtMyAwaDFtMSAwaDFtMyAwaDJtMyAwaDFtMSAwaDFtMiAwaDFtMyAwaDVtLTIxIDFoMm0yIDBoMW0zIDBoMW0xIDBoMm0yIDBoM20zIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWg3bTYgMGgxbTEgMGgybTEgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybS0zMiAxaDFtNSAwaDFtMSAwaDFtMSAwaDFtMiAwaDRtNCAwaDRtMyAwaDVtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0yIDBoMW0zIDBoMW0xIDBoNm0xIDBoMm0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTIgMGg1bTEgMGgzbTEgMGgzbTIgMGg1bS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtNCAwaDFtMiAwaDFtMiAwaDFtMSAwaDJtMSAwaDJtLTMxIDFoMW01IDBoMW0zIDBoNW0xIDBoMW0xIDBoNW0zIDBoMW0xIDBoM20tMzEgMWg3bTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgybTIgMGgybTIgMGgxbTMgMGgxIi8+PC9nPjwvc3ZnPgo=";
+
+/* image helper shared with the original block */
+function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'+M[k]):''; }
+
+/* story: live day counts */
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
+  var since=new Date('2026-07-24T00:00:00+02:00').getTime();
+  var wed=new Date(CFG.startISO).getTime();
+  function upd(){
+    var now=Date.now();
+    var s=document.getElementById('sinceD'), l=document.getElementById('leftD');
+    if(s) s.textContent=ar(Math.max(0,Math.floor((now-since)/864e5)));
+    if(l) l.textContent=ar(Math.max(0,Math.ceil((wed-now)/864e5)));
+  }
+  upd(); setInterval(upd,60000);
+})();
+
+/* constellation: stars gather into K & M */
+(function(){
+  var cv=document.getElementById('sky'); if(!cv) return;
+  var ctx=cv.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=0,H=0,stars=[],raf=null,run=false,started=0,done=false;
+  function targets(){
+    var off=document.createElement('canvas'); off.width=W; off.height=H;
+    var o=off.getContext('2d');
+    o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+    var size=Math.min(H*0.62,W*0.3);
+    o.font='500 '+size+'px "Cormorant Garamond",Georgia,serif';
+    o.fillText('K', W*0.31, H*0.52);
+    o.fillText('&', W*0.5, H*0.5);
+    o.fillText('M', W*0.69, H*0.52);
+    var d=o.getImageData(0,0,W,H).data, pts=[];
+    var step=Math.max(6,Math.round(W/52));
+    for(var y=0;y<H;y+=step) for(var x=0;x<W;x+=step){
+      if(d[(y*W+x)*4+3]>128) pts.push([x,y]);
+    }
+    return pts;
+  }
+  function build(){
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var pts=targets();
+    stars=[];
+    var n=Math.max(pts.length,110);
+    for(var i=0;i<n;i++){
+      var t=pts[i%pts.length]||[W/2,H/2];
+      stars.push({x:Math.random()*W,y:Math.random()*H,
+        tx:t[0]+(Math.random()-.5)*5,ty:t[1]+(Math.random()-.5)*5,
+        r:.5+Math.random()*1.3,ph:Math.random()*6.28,sp:.4+Math.random()*.5});
+    }
+    started=0;done=false;
+  }
+  function frame(ts){
+    if(!run) return;
+    if(!started) started=ts;
+    var k=Math.min(1,(ts-started)/3600), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];
+      if(!done){ s.x+=(s.tx-s.x)*.02*e*3; s.y+=(s.ty-s.y)*.02*e*3; }
+      var tw=.5+.5*Math.sin(ts/900*s.sp+s.ph);
+      ctx.globalAlpha=.35+.65*tw;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.2832);
+      ctx.fillStyle= e>.75? '#e8d6ab':'#ffffff'; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(k>=1) done=true;
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(run)return; run=true; requestAnimationFrame(frame); }
+  function stop(){ run=false; cancelAnimationFrame(raf); }
+  build();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting?start():stop(); });
+    },{threshold:.25}).observe(cv);
+  } else start();
+  addEventListener('resize',function(){ build(); if(run){started=0;done=false;} },{passive:true});
+})();
+
+/* venue gallery + lightbox */
+(function(){
+  var gal=document.querySelectorAll('.gal .gi'), lb=document.getElementById('lb'), im=document.getElementById('lbImg');
+  Array.prototype.forEach.call(gal,function(b){
+    var k=b.getAttribute('data-k'), src=IMG(k);
+    if(src) b.querySelector('span').style.backgroundImage='url("'+src+'")';
+    b.onclick=function(){ if(!src)return; im.src=src; lb.classList.add('on'); document.body.style.overflow='hidden'; };
+  });
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  document.getElementById('lbx').onclick=close;
+  lb.onclick=function(e){ if(e.target===lb) close(); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+
+/* wishes wall: seeded family wishes + device-local ones */
+(function(){
+  var KEY='km_wishes_v2', wall=document.getElementById('wall');
+  var SEED=[
+    {n:'أسرة كريم', t:'ربنا يبارك لكم ويجمع بينكم على خير دايماً ❤'},
+    {n:'أسرة مها', t:'عقبال ما نفرح بيكم ويسعدكم فرح ما يتعاش ❤'},
+    {n:'أصدقاؤكم', t:'أجمل ليلة وأحلى بداية… يا كريم ومها ❤'}
+  ];
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
+  function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
+  function render(){
+    var mine=load(), all=SEED.concat(mine);
+    wall.innerHTML='';
+    all.slice().reverse().forEach(function(w){
+      var li=document.createElement('li');
+      var b=document.createElement('b'); b.textContent=w.n||'ضيف';
+      var p=document.createElement('span'); p.textContent=w.t;
+      li.appendChild(b); li.appendChild(p); wall.appendChild(li);
+    });
+    document.getElementById('wCount').textContent=ar(all.length);
+  }
+  var ta=document.getElementById('wText'), nm=document.getElementById('wName');
+  ta.addEventListener('input',function(){
+    document.getElementById('wCnt').textContent=ar(ta.value.length);
+  });
+  document.getElementById('wAdd').onclick=function(){
+    var t=ta.value.trim(); if(!t) return;
+    var a=load(); a.push({n:(nm.value.trim()||'ضيف'), t:t.slice(0,240)}); save(a);
+    ta.value=''; document.getElementById('wCnt').textContent='٠'; render();
+    ta.blur(); nm.blur();
+    var c=document.getElementById('wCount'); c.style.color='var(--gold-soft)';
+    setTimeout(function(){ c.style.color=''; },900);
+  };
+  document.getElementById('wRefresh').onclick=render;
+  render();
+})();
+
+/* share: calendar, ics, whatsapp, copy, qr */
+(function(){
+  var LIVE='https://kareeem01000.github.io/kareem-maha-wedding/';
+  document.getElementById('shGcal').href=CFG.gcal;
+  document.getElementById('shWa').href='https://wa.me/?text='+encodeURIComponent('تعالوا نفرح مع كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة، الوادي الجديد\n'+LIVE);
+  var star=document.getElementById('starShare'); if(star) star.href=document.getElementById('shWa').href;
+  /* .ics */
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kareem and Maha//Wedding//AR','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:kareem-maha-20270313@wedding','DTSTAMP:20261206T190000Z',
+    'DTSTART:20270313T180000Z','DTEND:20270313T220000Z',
+    'SUMMARY:زفاف كريم ومها','LOCATION:قاعة اللؤلؤة — مركز شباب الخارجة (الساحة)، الخارجة، الوادي الجديد',
+    'DESCRIPTION:السبت ١٣ مارس ٢٠٢٧ — استقبال من ٧:٠٠ مساءً\\n'+LIVE,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  document.getElementById('shIcs').href=URL.createObjectURL(blob);
+  /* copy */
+  document.getElementById('shCopy').onclick=function(){
+    var b=this, old=b.textContent;
+    function ok(){ b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent=old},1600); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(LIVE).then(ok,fb); }
+    else fb();
+    function fb(){
+      var t=document.createElement('textarea'); t.value=LIVE; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){ b.textContent=LIVE; }
+      document.body.removeChild(t);
+    }
+  };
+  var q=document.getElementById('qrImg'); if(q&&QRURL) q.src=QRURL;
+})();
+
+/* ticket: render on canvas, download as png */
+(function(){
+  var nameIn=document.getElementById('tkName'), prev=document.getElementById('tkPrev'),
+      dl=document.getElementById('tkDl'), cv=null;
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
+  function spaced(c,t,x,y,gap){ var w=0,i; for(i=0;i<t.length;i++){ w+=c.measureText(t[i]).width+gap; } var cx=x-w/2;
+    for(i=0;i<t.length;i++){ c.fillText(t[i],cx,y); cx+=c.measureText(t[i]).width+gap; } }
+  function draw(name){
+    var W=900,H=1280;
+    cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    var c=cv.getContext('2d');
+    var g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,'#0d1729'); g.addColorStop(.55,'#0a1120'); g.addColorStop(1,'#070b14');
+    c.fillStyle=g; c.fillRect(0,0,W,H);
+    /* stars */
+    for(var i=0;i<90;i++){ c.globalAlpha=.1+Math.random()*.5; c.beginPath();
+      c.arc(Math.random()*W,Math.random()*H,Math.random()*1.8,0,6.2832); c.fillStyle='#fff'; c.fill(); }
+    c.globalAlpha=1;
+    /* borders */
+    c.strokeStyle='rgba(201,165,94,.55)'; c.lineWidth=3; c.strokeRect(34,34,W-68,H-68);
+    c.strokeStyle='rgba(201,165,94,.22)'; c.lineWidth=1; c.strokeRect(50,50,W-100,H-100);
+    c.textAlign='center'; c.textBaseline='middle';
+    /* header */
+    c.fillStyle='#c9a55e'; c.font='500 20px "Cormorant Garamond",Georgia,serif';
+    spaced(c,'THE WEDDING OF',W/2,150,9);
+    c.fillStyle='#f6ecd6'; c.font='400 104px "Amiri",serif'; c.fillText('كريم & مها',W/2,268);
+    c.fillStyle='#cbb894'; c.font='500 26px "Cormorant Garamond",Georgia,serif';
+    spaced(c,'KAREEM & MAHA',W/2,348,12);
+    /* divider */
+    c.strokeStyle='rgba(201,165,94,.45)'; c.lineWidth=1; c.beginPath();
+    c.moveTo(W/2-150,404); c.lineTo(W/2+150,404); c.stroke();
+    c.fillStyle='#c9a55e'; c.beginPath(); c.arc(W/2,404,4,0,6.2832); c.fill();
+    /* guest */
+    c.fillStyle='#a4936f'; c.font='500 16px "Tajawal",sans-serif';
+    c.fillText('التذكرة باسم',W/2,470);
+    c.fillStyle='#f6ecd6'; c.font='700 54px "Tajawal",sans-serif';
+    var nm=name||'ضيف العروسين';
+    if(nm.length>18) nm=nm.slice(0,18)+'…';
+    c.fillText(nm,W/2,530);
+    c.fillStyle='rgba(201,165,94,.5)'; c.fillRect(W/2-90,576,180,1);
+    /* details */
+    c.fillStyle='#e6d8bb'; c.font='400 34px "Amiri",serif';
+    c.fillText('السبت ١٣ مارس ٢٠٢٧',W/2,650);
+    c.fillStyle='#c3b79d'; c.font='400 26px "Tajawal",sans-serif';
+    c.fillText('٨:٠٠ مساءً — استقبال من ٧:٠٠ مساءً',W/2,706);
+    c.fillStyle='#f0e6d2'; c.font='400 32px "Amiri",serif';
+    c.fillText('قاعة اللؤلؤة',W/2,800);
+    c.fillStyle='#a99c84'; c.font='400 22px "Tajawal",sans-serif';
+    c.fillText('مركز شباب الخارجة (الساحة) — الخارجة، الوادي الجديد',W/2,846);
+    /* countdown strip */
+    var left=Math.max(0,new Date(CFG.startISO).getTime()-Date.now());
+    var dd=Math.floor(left/864e5);
+    c.strokeStyle='rgba(201,165,94,.35)'; c.lineWidth=1; c.strokeRect(W/2-230,912,460,96);
+    c.fillStyle='#c9a55e'; c.font='500 15px "Tajawal",sans-serif';
+    c.fillText('باقي على ليلة العمر',W/2,944);
+    c.fillStyle='#f6ecd6'; c.font='700 40px "Tajawal",sans-serif';
+    c.fillText(ar(dd)+' يوم',W/2,986);
+    /* footer */
+    c.fillStyle='#8a8371'; c.font='400 18px "Tajawal",sans-serif';
+    c.fillText('الدعوة شخصية — احتفظ بالتذكرة واعرضها عند الدخول',W/2,1110);
+    c.fillStyle='#c9a55e'; c.font='500 15px "Cormorant Garamond",Georgia,serif';
+    spaced(c,'KAREEM & MAHA  ·  13.03.2027',W/2,1160,5);
+    return cv;
+  }
+  document.getElementById('tkMake').onclick=function(){
+    var nm=nameIn.value.trim();
+    var go=function(){
+      var c=draw(nm), url=c.toDataURL('image/png');
+      prev.className='tkprev has'; prev.innerHTML='';
+      var im=document.createElement('img'); im.src=url; im.alt='تذكرة الدعوة'; prev.appendChild(im);
+      dl.href=url; dl.classList.remove('off'); dl.download='kareem-maha-ticket.png';
+      try{ localStorage.setItem('km_ticket_name',nm); }catch(e){}
+      dl.scrollIntoView({block:'center'});
+    };
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); else go();
+  };
+  try{ var saved=localStorage.getItem('km_ticket_name'); if(saved) nameIn.value=saved; }catch(e){}
+})();
+
+/* rsvp: local save + whatsapp */
+(function(){
+  var opts=document.getElementById('rsOpts');
+  Array.prototype.forEach.call(opts.querySelectorAll('input'),function(r){
+    r.addEventListener('change',function(){
+      Array.prototype.forEach.call(opts.querySelectorAll('label'),function(l){
+        l.classList.toggle('on', l.querySelector('input').checked);
+      });
+    });
+  });
+  document.getElementById('rsGo').onclick=function(){
+    var n=document.getElementById('rsName').value.trim();
+    var att=opts.querySelector('input:checked').value;
+    var g=document.getElementById('rsGuests').value;
+    var m=document.getElementById('rsMsg').value.trim();
+    var ok=document.getElementById('rsOk');
+    if(!n){ document.getElementById('rsName').focus(); ok.hidden=false; ok.style.color='#e0a17a';
+      ok.textContent='اكتب اسمك الأول عشان نعرف مين جاي.'; return; }
+    var lines=['تأكيد حضور فرح كريم ومها','الاسم: '+n,
+      att==='yes'?('هحضر بإذن الله — عدد الأفراد: '+g):'للأسف مش هقدر أحضر'];
+    if(m) lines.push('رسالة: '+m);
+    try{ localStorage.setItem('km_rsvp',JSON.stringify({n:n,att:att,g:g,m:m,t:Date.now()})); }catch(e){}
+    ok.hidden=false; ok.style.color='#a9d6a9';
+    ok.textContent= att==='yes' ? 'تمام يا '+n+'، مستنيينك ❤ بنفتح واتساب عشان التأكيد يوصل.' : 'شكراً إنك قولتنا، هنوحشك ❤ بنفتح واتساب.';
+    window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  };
+})();
+
 </script>
 </body>
 </html>
