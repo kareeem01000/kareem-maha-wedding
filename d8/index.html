@@ -588,28 +588,28 @@ footer p{margin:0;font-size:11px;line-height:2.1}
 }
 
 /* ===== variant 8 ===== */
-:root{
+.cdwrap::before,.cdwrap::after,.hero::before,.hero::after{display:none!important;background:none!important}
+.archimg{background-size:contain!important;background-repeat:no-repeat!important;background-position:50% 50%!important;height:auto!important}
+.hero .ph{background-size:cover!important}:root{
   --paper:#f2f4f9;--paper2:#ffffff;--paper3:#e6eaf3;
   --ink:#0e1c3f;--ink2:#2b3a63;--muted:#7180a0;
   --navy:#12224a;--navy2:#182c5c;
   --gold:#c8a75c;--gold-ink:#8f7233;--gold-l:#e6d3a1;--gold-pale:#f3ead2;
   --line:#dbe1ee;--line2:#b9c4da;
-  --display:'El Messiri',sans-serif;--body:'Tajawal',sans-serif;--en:'Cormorant Garamond',serif;
-  --r:4px;
-}
+  --display:'El Messiri',sans-serif;--body:'Tajawal',sans-serif;--en:'Cormorant Garamond',serif;--r:4px}
 body{background:var(--paper)}
 body::before{opacity:.08}
-.hero{background:var(--navy);height:100svh;min-height:620px;display:grid;place-items:center}
-.hero .ph{opacity:.4}
-.hshade{background:linear-gradient(160deg,rgba(18,34,74,.75),rgba(18,34,74,.95))}
-.archwrap{position:relative;width:min(74vw,320px);height:min(74vw,320px);margin:0 auto;transform:rotate(45deg);border:1px solid rgba(200,167,92,.55);display:grid;place-items:center;top:auto}
-.archimg{width:100%;height:100%;transform:rotate(-45deg) scale(.78);background-size:cover;border:1px solid rgba(200,167,92,.3)}
-.hin{position:absolute;inset:0;transform:rotate(-45deg);display:grid;place-content:center;text-align:center;padding:0}
-.hin .kind{font-size:9px;letter-spacing:.3em;color:var(--gold-l)}
-.hin h1{font-family:var(--display);font-size:clamp(24px,7vw,32px);color:#fff;margin:6px 0}
-.hin .engl{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-l)}
-.hin .hdate{font-size:10px;color:rgba(255,255,255,.65);margin-top:8px;letter-spacing:.1em}
-.hcta{position:absolute;inset-inline:0;bottom:54px;display:flex;gap:10px;justify-content:center;padding:0 24px}
+.hero{background:var(--navy);height:auto;min-height:0;padding:44px 0 40px;display:block;position:relative}
+.hero .ph{opacity:.3;filter:hue-rotate(-10deg) saturate(.8)}
+.hshade{background:linear-gradient(160deg,rgba(18,34,74,.8),rgba(18,34,74,.96))}
+.archwrap{position:relative;width:min(72vw,300px);margin:0 auto;padding:0;display:block;transform:rotate(45deg);inset:auto;border:1px solid rgba(200,167,92,.5);aspect-ratio:1}
+.archimg{width:100%;height:100%;aspect-ratio:auto;transform:rotate(-45deg) scale(.82);margin:0;background-color:#0d1a3a;border:1px solid rgba(200,167,92,.35)}
+.hin{position:absolute;inset:0;transform:rotate(-45deg);display:grid;place-content:center;text-align:center;padding:0 6px}
+.hin .kind{font-size:8px;letter-spacing:.26em;color:var(--gold-l)}
+.hin h1{font-family:var(--display);font-size:clamp(20px,6vw,26px);color:#fff;margin:6px 0 2px}
+.hin .engl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l)}
+.hin .hdate{font-size:9px;color:rgba(255,255,255,.7);margin-top:6px}
+.hcta{position:static;margin:56px 24px 0;padding:0;display:flex;gap:10px;justify-content:center}
 .hcta .btn{border-radius:4px;font-size:12px}
 .hcta .btn.gold{background:var(--gold);border-color:var(--gold);color:#12224a}
 .hcta .btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
@@ -617,7 +617,7 @@ body::before{opacity:.08}
 .cdwrap{background:#fff;padding:28px 18px;border-bottom:1px solid var(--line)}
 .cdn{text-align:center;font-size:10px;letter-spacing:.3em;color:var(--muted)}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:none;margin-top:16px}
-.cd>div{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line2);display:grid;place-content:center;text-align:center}
+.cd>div{aspect-ratio:1;border-radius:50%;border:1px solid var(--line2);display:grid;place-content:center;text-align:center}
 .cd>div+div::before{display:none}
 .cd b{font-family:var(--display);font-size:clamp(18px,5.6vw,24px);color:var(--navy);line-height:1}
 .cd span{font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:2px}
@@ -627,13 +627,13 @@ body::before{opacity:.08}
 .inv-dad{font-family:var(--display);color:var(--ink2)}
 .h2{font-family:var(--display);color:var(--navy)}
 .eyebrow{color:var(--gold-ink);letter-spacing:.28em}
-.card{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 30px rgba(18,34,74,.06)}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px}
 .btn,.btn.sm{border-radius:4px}
 .btn.gold{background:var(--navy);border-color:var(--navy);color:var(--gold-l)}
 .verse{background:var(--navy);color:#fff;margin:26px 16px;border-radius:4px}
 .vtext{color:#fff;font-family:var(--display)}
 .bar .btn.gold{background:var(--navy);color:var(--gold-l);border-radius:4px}
-.hero .ph{opacity:.3;filter:hue-rotate(-10deg) saturate(.8)}</style></head><body>
+</style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
 <noscript><p style="padding:30px;text-align:center">الدعوة محتاجة JavaScript علشان تشتغل.</p></noscript>
