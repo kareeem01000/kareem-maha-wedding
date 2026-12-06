@@ -346,11 +346,12 @@ document.getElementById('shareBtn').href='https://wa.me/?text='+encodeURICompone
 (function(){
  var M=window.COUPLE||{};
  var map={a:'',b:'',c:''};
- function set(name,el){ var src=M[name]||map[name]; if(el&&src)el.style.backgroundImage='url("'+src+'")'; }
+ function U(k){ return M[k]?('data:image/webp;base64,'+M[k]):map[k]; }
+ function set(name,el){ var src=U(name); if(el&&src)el.style.backgroundImage='url("'+src+'")'; }
  set('a',document.getElementById('heroShot'));
  set('b',document.getElementById('invShot'));
  set('c',document.getElementById('verShot'));
- document.documentElement.style.setProperty('--img-a','url("'+(M.a||map.a)+'")');
+ document.documentElement.style.setProperty('--img-a','url("'+U('a')+'")');
 })();
 
 /* ---------- countdown ---------- */
