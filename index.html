@@ -389,11 +389,11 @@ footer .sig{font-family:'Amiri',serif;font-size:17px;color:#c9bda6;letter-spacin
   <span class="hair rv d1"></span>
   <p class="lead rv d2" style="margin-top:18px">كل حكاية حب بتبدأ بلحظة… ودول كانوا أجمل لحظاتنا</p>
   <ol class="tl">
-    <li class="rv"><span class="yr">٢٠٢٦</span><b>أول لقاء</b><i>٢٤ يوليو ٢٠٢٦</i>
+    <li><span class="yr">٢٠٢٦</span><b>أول لقاء</b><i>٢٤ يوليو ٢٠٢٦</i>
       <p>أول مرة نتقابل فيها، وقلوبنا عرفت إن دي بداية حاجة كبيرة.</p></li>
-    <li class="rv d1"><span class="yr">٢٠٢٦</span><b>الخطوبة</b><i>١٠ سبتمبر ٢٠٢٦</i>
+    <li><span class="yr">٢٠٢٦</span><b>الخطوبة</b><i>١٠ سبتمبر ٢٠٢٦</i>
       <p>اليوم اللي قلنا فيه أيوة، وبدأنا نحلم سوا بليلة العمر.</p></li>
-    <li class="rv d2"><span class="yr">٢٠٢٧</span><b>ليلة العمر</b><i>١٣ مارس ٢٠٢٧</i>
+    <li><span class="yr">٢٠٢٧</span><b>ليلة العمر</b><i>١٣ مارس ٢٠٢٧</i>
       <p>الميعاد اللي بنستناه بكل شوق، وبيكتمل بحضوركم الغالي.</p></li>
   </ol>
   <p class="live rv">قلوبنا معًا منذ <b id="sinceD">—</b> يوم… وباقي <b id="leftD">—</b> يوم على ليلة العمر
@@ -788,9 +788,10 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     return pts;
   }
   function build(){
-    W=cv.clientWidth; H=cv.clientHeight;
+    W=cv.clientWidth||320; H=cv.clientHeight||240;
     cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var pts=targets();
+    var pts=[]; try{ pts=targets(); }catch(e){ pts=[]; }
+    if(!pts.length){ for(var z=0;z<90;z++) pts.push([W*(.15+.7*Math.random()),H*(.2+.6*Math.random())]); }
     stars=[];
     var n=Math.max(pts.length,110);
     for(var i=0;i<n;i++){
