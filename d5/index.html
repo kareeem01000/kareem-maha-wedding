@@ -588,53 +588,52 @@ footer p{margin:0;font-size:11px;line-height:2.1}
 }
 
 /* ===== variant 5 ===== */
-:root{
+.cdwrap::before,.cdwrap::after,.hero::before,.hero::after{display:none!important;background:none!important}
+.archimg{background-size:contain!important;background-repeat:no-repeat!important;background-position:50% 50%!important;height:auto!important}
+.hero .ph{background-size:cover!important}:root{
   --paper:#f4f4f5;--paper2:#ffffff;--paper3:#ececee;
   --ink:#111114;--ink2:#3a3a42;--muted:#8a8a94;
   --navy:#17181b;--navy2:#212227;
   --gold:#9aa0a8;--gold-ink:#5c626b;--gold-l:#cfd3d8;--gold-pale:#e8eaed;
   --line:#e2e3e6;--line2:#c9cbd0;
-  --display:'IBM Plex Sans Arabic',sans-serif;--body:'Cairo',sans-serif;--en:'Inter',sans-serif;
-  --r:0px;
-}
+  --display:'IBM Plex Sans Arabic',sans-serif;--body:'Cairo',sans-serif;--en:'Inter',sans-serif;--r:0px}
 body{background:#f4f4f5}
 body::before{display:none}
-.hero{background:#17181b;height:100svh;min-height:600px}
-.hero .ph{opacity:.35;filter:grayscale(1) contrast(1.05)}
-.hshade{background:linear-gradient(180deg,rgba(17,17,20,.55),rgba(17,17,20,.9))}
-.archwrap{width:auto;max-width:none;margin:0;position:absolute;inset:24px;border:1px solid rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 34px;top:auto;transform:none}
-.archimg{display:none}
-.hin{position:static;text-align:right;padding:0 22px}
-.hin .kind{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.hin h1{font-family:var(--display);font-weight:300;font-size:clamp(30px,9vw,44px);color:#fff;letter-spacing:.02em;margin:14px 0 6px;line-height:1.1}
-.hin .engl{font-family:var(--en);font-weight:300;font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-.hin .hdate{font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.5);margin-top:16px}
-.hcta{position:absolute;inset-inline:24px;bottom:24px;padding:0;display:flex;gap:8px}
-.hcta .btn{flex:1;border-radius:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:#111;border:0}
+.hero{background:#17181b;height:auto;min-height:0;padding:0 0 34px;display:block}
+.hero .ph{display:none}
+.hshade{display:none}
+.archwrap{position:static;width:auto;max-width:none;margin:0;padding:0;display:block;transform:none;inset:auto}
+.archimg{width:100%;aspect-ratio:4/5;margin:0;background-color:#0e0e10;filter:grayscale(1) contrast(1.05) brightness(.92);border-bottom:1px solid rgba(255,255,255,.14)}
+.hin{position:static;inset:auto;transform:none;margin:26px 24px 0;padding:24px 20px;border:1px solid rgba(255,255,255,.22);text-align:right}
+.hin .kind{font-size:9px;letter-spacing:.44em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.hin h1{font-family:var(--display);font-weight:300;font-size:clamp(28px,8.5vw,40px);color:#fff;letter-spacing:.02em;margin:12px 0 6px;line-height:1.15}
+.hin .engl{font-family:var(--en);font-weight:300;font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hin .hdate{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.45);margin-top:14px}
+.hcta{position:static;margin:22px 24px 0;padding:0;display:flex;gap:8px}
+.hcta .btn{flex:1;border-radius:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#111;border:0}
 .hcta .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 .scrollh{display:none}
-.cdwrap{background:#fff;padding:30px 18px;border-bottom:1px solid var(--line)}
+.cdwrap{background:#fff;padding:28px 18px;border-bottom:1px solid var(--line)}
 .cdn{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);text-align:center}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:none;margin-top:18px}
 .cd>div{border:1px solid var(--line2);padding:14px 4px;text-align:center}
 .cd>div+div::before{display:none}
 .cd b{font-family:var(--display);font-weight:400;font-size:clamp(20px,6vw,26px);color:#111;letter-spacing:-.02em}
 .cd span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.sheet{background:#fff;box-shadow:none}
+.sheet{background:#fff}
 .inv{padding:40px 24px}
 .inv-dad{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,24px);color:#111}
 .inv-names{font-family:var(--display);font-weight:300;font-size:clamp(28px,8vw,38px);color:#111;letter-spacing:.04em}
-.h2{font-family:var(--display);font-weight:300;letter-spacing:.01em;color:#111}
+.h2{font-family:var(--display);font-weight:300;color:#111}
 .eyebrow{font-size:9px;letter-spacing:.44em;text-transform:uppercase;color:var(--muted)}
 .card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:none}
 .btn,.btn.sm{border-radius:0;letter-spacing:.08em}
 .btn.gold{background:#111;border-color:#111;color:#fff}
 .verse{background:#f4f4f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vtext{font-family:var(--display);font-weight:300;color:#222}
-.bar{background:none}
 .bar .btn.gold{background:#111;border-radius:0;letter-spacing:.1em}
-.top{background:rgba(17,17,20,.92)}
-.hero .ph{filter:grayscale(1) brightness(.55) contrast(1.1)}</style></head><body>
+.top{background:rgba(17,17,20,.94)}
+</style></head><body>
 <script>window.onerror=function(m){var b=document.getElementById("errbar");if(!b){b=document.createElement("div");b.id="errbar";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1f2b;color:#fff;padding:8px 12px;font:13px sans-serif;text-align:center";document.body.appendChild(b)}b.textContent="حصلت مشكلة بسيطة في الصفحة. جرّب تحدّث الصفحة. ("+String(m).slice(0,80)+")"};</script>
 <canvas id="snow" aria-hidden="true"></canvas><div id="app"></div>
 <noscript><p style="padding:30px;text-align:center">الدعوة محتاجة JavaScript علشان تشتغل.</p></noscript>
