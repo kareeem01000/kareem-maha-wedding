@@ -1,8 +1,6 @@
 name: art-assets
 on:
   push:
-    paths:
-      - art.b64
   workflow_dispatch:
 permissions:
   contents: write
