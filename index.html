@@ -827,7 +827,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()},{passiv
 
 /* background music: lazy, gesture-unlocked, session mute (no autoplay claim) */
 (function(){
-var SRC=['a1.js','a2.js','a3.js'],loaded=false,loading=false,a=null;
+var SRC=['bgm.js'],loaded=false,loading=false,a=null;
 function isMuted(){try{return sessionStorage.getItem('bgmMute')==='1'}catch(e){return false}}
 function paint(){var b=document.getElementById('bgmb');if(!b)return;b.textContent=isMuted()?'الصوت مقفول':'الصوت';b.setAttribute('aria-pressed',isMuted()?'true':'false')}
 window.bgmPaint=paint;window.__bgmStart=function(){try{unlock(true)}catch(e){}};
