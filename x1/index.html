@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<title>كريم ومها · الدعوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{font-family:'Tajawal',sans-serif;background:#070a14;color:#f2e8d4;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Cormorant Garamond',serif;letter-spacing:.28em;text-transform:uppercase}
+.disp{font-family:'Amiri',serif}
+
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:#05070f}
+.scene .bg{position:absolute;inset:-6%;background:var(--img-night) center 60%/cover no-repeat;
+  animation:drift 34s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-2%,0)}}
+.scene .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(7,10,20,.15),rgba(7,10,20,.92) 78%)}
+.scene .grain{position:absolute;inset:0;opacity:.05;background:var(--img-paper) center/cover}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.75);
+  animation:fall linear infinite;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(6vw,110vh,0)}}
+main{position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 26px 70px;text-align:center}
+.hero .k{font-size:11px;letter-spacing:.42em;color:#d9c191}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(44px,15vw,70px);line-height:1.22;margin:22px 0 8px;
+  color:#f6ecd6;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hero .e{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:#cbb894}
+.hero .d{margin-top:24px;font-size:13px;letter-spacing:.24em;color:#d8cdb6;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero .d2{margin-top:9px;font-size:11.5px;letter-spacing:.2em;color:#a99c84;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hint{margin-top:44px;font-size:11px;letter-spacing:.3em;color:#8d8878;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+section{padding:74px 24px;max-width:640px;margin:0 auto}
+.inv{text-align:center}
+.inv .lead{font-size:12px;letter-spacing:.3em;color:#a99c84}
+.inv .dad{font-family:'Amiri',serif;font-size:clamp(21px,6vw,27px);color:#f3e8d0;margin:14px 0 2px}
+.inv .dad small{display:block;font-family:'Tajawal',sans-serif;font-size:11px;letter-spacing:.24em;color:#9c9280}
+.inv .amp{display:block;margin:14px 0;color:#c9a55e;font-family:'Cormorant Garamond',serif;font-size:20px}
+.inv .names{font-family:'Amiri',serif;font-size:clamp(30px,9vw,42px);color:#e7cf9b;margin:16px 0 8px}
+.inv .body{color:#cfc3ac;font-size:15px;line-height:2}
+.verse{text-align:center;border-top:1px solid rgba(201,165,94,.22);border-bottom:1px solid rgba(201,165,94,.22)}
+.verse p{font-family:'Amiri',serif;font-size:clamp(17px,4.6vw,21px);line-height:2.1;color:#f0e4cc;margin:0}
+.verse span{display:block;margin-top:14px;font-size:11px;letter-spacing:.34em;color:#a08e6c}
+.h2{font-family:'Amiri',serif;font-size:clamp(26px,7.4vw,34px);color:#f3e8d0;margin:0 0 8px;text-align:center}
+.eyebrow{font-size:9px;letter-spacing:.46em;color:#b09a72;text-align:center;margin:0 0 14px}
+.cards{display:grid;gap:12px;margin-top:22px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(201,165,94,.28);border-radius:14px;padding:20px;backdrop-filter:blur(6px)}
+.card h3{margin:0 0 8px;font-size:11px;letter-spacing:.3em;color:#c9a55e;font-weight:500}
+.card p{margin:0;font-size:16px;color:#f0e6d2;line-height:1.7}
+.card small{display:block;margin-top:6px;font-size:12px;color:#a89c85;letter-spacing:.02em}
+.btn{display:inline-block;margin-top:14px;padding:11px 18px;border:1px solid rgba(201,165,94,.5);border-radius:999px;font-size:13px;color:#f0e6d2}
+.btn.gold{background:#c9a55e;border-color:#c9a55e;color:#0b1020;font-weight:700}
+.btn.line{background:transparent}
+.share{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.share .btn{text-align:center;margin:0}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;gap:8px}
+.pill{background:rgba(8,12,24,.72);border:1px solid rgba(201,165,94,.4);color:#e6d7b4;border-radius:999px;
+  padding:9px 16px;font-size:12px;backdrop-filter:blur(8px)}
+footer{padding:40px 24px 90px;text-align:center;color:#7d7767;font-size:11px;letter-spacing:.2em}
+
+.pslot{border:1px dashed rgba(201,165,94,.4);border-radius:16px;min-height:174px;display:flex;align-items:center;
+  justify-content:center;text-align:center;color:#8f8471;font-size:12.5px;line-height:1.9;
+  background:rgba(255,255,255,.025);margin-top:20px;padding:18px}
+
+</style>
+</head>
+<body>
+
+
+<div class="scene"><div class="bg"></div><div class="veil"></div><div class="grain"></div><div class="snow" id="snow"></div></div>
+<main>
+ <header class="hero">
+   <p class="k en">The Wedding Of</p>
+   <h1>كريم &amp; مها</h1>
+   <p class="e">Kareem &amp; Maha</p>
+   <p class="d">السبت ١٣ مارس ٢٠٢٧</p>
+   <p class="d2">قاعة اللؤلؤة · الخارجة</p>
+   <p class="hint">اسحب لتبدأ</p>
+ </header>
+ <section class="inv reveal">
+   <p class="lead">بكل الحب والفرح — يتشرّف كلٌّ من</p>
+   <p class="dad">السيد طارق محمد مرزوق<small>والد العريس</small></p>
+   <span class="amp">&amp;</span>
+   <p class="dad">السيد عبد الله عبد المنعم<small>والد العروسة</small></p>
+   <p class="body">بأن يدعوكم لحضور حفل زفاف نجليهما</p>
+   <p class="names">كريم &amp; مها</p>
+   <p class="body">وذلك يوم السبت ١٣ مارس ٢٠٢٧ بمشيئة الله تعالى</p>
+ </section>
+ <section class="verse reveal"><p>﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p><span>سورة الروم</span></section>
+ <section class="reveal">
+   <p class="eyebrow en">Save the Date</p><h2 class="h2">تفاصيل الفرح</h2>
+   
+<div class="cards">
+  <div class="card"><h3>التاريخ</h3><p>السبت ١٣ مارس ٢٠٢٧<small>١٣ / ٠٣ / ٢٠٢٧</small></p>
+    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81+%D9%83%D8%B1%D9%8A%D9%85+%D9%88%D9%85%D9%87%D8%A7&dates=20270313T170000Z/20270313T210000Z" target="_blank" rel="noopener">ضيفه لتقويمك</a></div>
+  <div class="card"><h3>المكان</h3><p>قاعة اللؤلؤة<small>مركز شباب الخارجة (الساحة) — الخارجة، الوادي الجديد</small></p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9+%D9%85%D8%B1%D9%83%D8%B2+%D8%B4%D8%A8%D8%A7%D8%A8+%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D8%A9" target="_blank" rel="noopener">عرض على الخريطة</a></div>
+  <div class="card"><h3>الميعاد</h3><p>٨:٠٠ مساءً<small>نتشرف باستقبالكم من السابعة مساءً</small></p></div>
+</div>
+
+ </section>
+ 
+<section class="reveal">
+  <p class="eyebrow en">Our Photos</p><h2 class="h2">صورنا</h2>
+  <div class="pslot"><span>مكان صور كريم ومها<br>هتتحط هنا أول ما توصل</span></div>
+</section>
+
+ <section class="reveal">
+   <p class="eyebrow en">RSVP</p><h2 class="h2">يشرفنا حضورك</h2>
+   <p style="text-align:center;color:#b3a894;font-size:14px;margin:0 0 6px">قولنا هتيجي ولا لأ علشان نجهز لك مكانك</p>
+   
+<div class="share">
+  <a class="btn gold" href="https://wa.me/?text=%D8%AA%D8%B9%D8%A7%D9%84%D9%88%D8%A7%20%D9%86%D9%81%D8%B1%D8%AD%20%D9%85%D8%B9%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%88%D9%85%D9%87%D8%A7%20%D8%A7%D9%84%D8%B3%D8%A8%D8%AA%20%D9%A1%D9%A3%20%D9%85%D8%A7%D8%B1%D8%B3%20%D9%A2%D9%A0%D9%A2%D9%A7" target="_blank" rel="noopener">شارك الدعوة</a>
+  <a class="btn line" href="https://wa.me/201000889309" target="_blank" rel="noopener">أكّد حضورك على واتساب</a>
+</div>
+
+ </section>
+ <footer>كريم &amp; مها · ١٣ مارس ٢٠٢٧<br>الصور والرسومات دي فنية بالذكاء الاصطناعي</footer>
+</main>
+<div class="bar"><button class="pill" onclick="toggleSound(this)">الصوت</button></div>
+<script src="../art64.js"></script>
+<script>
+var CFG={
+ couple:'كريم & مها',
+ groom:'السيد طارق محمد مرزوق', bride:'السيد عبد الله عبد المنعم',
+ dateAr:'السبت ١٣ مارس ٢٠٢٧', dateNum:'١٣ / ٠٣ / ٢٠٢٧',
+ time:'٨:٠٠ مساءً — نتشرف باستقبالكم من السابعة مساءً',
+ hall:'قاعة اللؤلؤة', addr:'مركز شباب الخارجة (الساحة) — الخارجة، الوادي الجديد',
+ verse:'﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾',
+ phone:'201000889309', iso:'20270313T200000',
+ gcal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81+%D9%83%D8%B1%D9%8A%D9%85+%D9%88%D9%85%D9%87%D8%A7&dates=20270313T170000Z/20270313T210000Z&location=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9'
+};
+var WA='https://wa.me/'+CFG.phone;
+</script>
+<script>
+var snow=document.getElementById('snow');var frag=document.createDocumentFragment();
+for(var i=0;i<26;i++){var s=document.createElement('i');
+ s.style.left=(Math.random()*100).toFixed(1)+'%';
+ s.style.animationDuration=(9+Math.random()*11).toFixed(1)+'s';
+ s.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
+ s.style.opacity=(.3+Math.random()*.6).toFixed(2);
+ s.style.width=s.style.height=(1.5+Math.random()*2.5).toFixed(1)+'px';
+ frag.appendChild(s);}
+snow.appendChild(frag);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+<script src="../bgm.js"></script>
+<script>
+(function(){
+ var muted=false,a=null,started=false;
+ function boot(){ if(started)return; started=true;
+   var s=(window.BGM1||''); if(!s)return;
+   try{ var bin=atob(s),u8=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+     a=new Audio(URL.createObjectURL(new Blob([u8],{type:'audio/mp4'}))); a.loop=true; a.volume=.45;
+     var p=a.play(); if(p&&p.catch)p.catch(function(){});
+   }catch(e){}
+   ['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.removeEventListener(ev,boot,true)});
+ }
+ ['pointerdown','touchstart','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,boot,true)});
+ window.toggleSound=function(btn){ muted=!muted; if(!a){boot();}
+   if(a){ if(muted)a.pause(); else {var p=a.play(); if(p&&p.catch)p.pause&&0;} }
+   if(btn)btn.textContent=muted?'الصوت مقفول':'الصوت';
+   return muted; };
+})();
+</script>
+</body>
+</html>
