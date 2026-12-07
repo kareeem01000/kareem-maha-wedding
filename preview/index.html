@@ -193,79 +193,118 @@ html.gatelock,html.gatelock body{overflow:hidden}
   #cardImg{transform:none !important}
 }
 
+
+/* ===== conventional invitation page ===== */
+.hero{max-width:560px;margin:0 auto;padding:26px 16px 6px;text-align:center}
+.kicker{font-family:'Aref Ruqaa',serif;font-size:19px;color:#8a6534;margin:0 0 2px;letter-spacing:.5px}
+.hero .namesimg{width:min(78%,330px);margin:4px auto 8px}
+.hero-sub{font-size:14.5px;color:var(--ink-soft);margin:0 0 18px;line-height:1.8}
+.card{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:2px;cursor:zoom-in;
+  box-shadow:0 10px 26px rgba(64,46,28,.22),0 2px 6px rgba(64,46,28,.14)}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:18px auto 4px;padding:11px 22px;
+  font-family:Amiri,serif;font-size:16px;color:#8a6534;background:rgba(255,250,242,.72);
+  border:1px solid rgba(138,101,52,.45);border-radius:2px;cursor:pointer}
+.vbtn svg{width:16px;height:16px}
+.vbtn:active{background:rgba(255,250,242,.95)}
+.sec{max-width:560px;margin:0 auto;padding:28px 20px;text-align:center}
+.sec + .sec{border-top:1px solid rgba(138,101,52,.16)}
+.bism{font-family:'Aref Ruqaa',serif;font-size:21px;color:#8a6534;margin:0 0 14px}
+.ayah{font-size:18px;line-height:2.15;color:var(--ink);margin:0 auto 10px;max-width:470px}
+.surah{font-size:13.5px;color:#9a8a76;margin:0}
+.lead{font-size:16.5px;line-height:2;color:var(--ink);margin:0 0 12px}
+.fathers{display:grid;gap:12px;margin:2px 0 14px}
+.fathers span{display:block;font-size:17.5px;color:var(--ink);line-height:1.7}
+.fathers i{display:block;font-style:normal;font-size:12.5px;color:#9a8a76;margin-top:3px;letter-spacing:.3px}
+.rows{margin:2px 0 0}
+.row2{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 2px;
+  border-bottom:1px dashed rgba(138,101,52,.28);font-size:16.5px;text-align:start}
+.row2:last-child{border-bottom:0}
+.row2 span{color:#9a8a76;font-size:14px;flex:0 0 auto}
+.row2 b{color:var(--ink);font-weight:700}
+.venue{font-family:'Aref Ruqaa',serif;font-size:24px;color:#8a6534;margin:0 0 6px}
+.addr{font-size:16px;line-height:1.95;color:var(--ink-soft);margin:0 0 18px}
+.btn2{display:inline-block;padding:12px 22px;font-family:Amiri,serif;font-size:16px;color:#8a6534;text-decoration:none;
+  border:1px solid rgba(138,101,52,.5);border-radius:2px;background:rgba(255,250,242,.6)}
+.btn2.wa{background:#8a6534;color:#fdf7ec;border-color:#8a6534}
+.cntlabel{font-family:'Aref Ruqaa',serif;font-size:19px;color:#8a6534;margin:0 0 14px}
+.sec .count{max-width:400px;margin:0 auto}
+.vplay{position:fixed;inset:0;z-index:400;background:#141110;display:none;place-items:center}
+.vplay.on{display:grid}
+.vplay video{width:100%;max-width:560px;height:auto;display:block;background:#141110}
+.vplay .vx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:12px;width:40px;height:40px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.42);background:rgba(0,0,0,.35);color:#fff;font-size:18px;
+  display:grid;place-items:center;cursor:pointer}
+.vplay .vload{position:absolute;color:#e9dfd0;font-family:Amiri,serif;font-size:15px}
 </style>
 </head>
 <body>
-<script>
-(function(){try{
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(sessionStorage.getItem('km_open')==='1') return;
-  document.documentElement.classList.add('gatelock');
-}catch(e){}})();
-</script>
 
-<div class="gate" id="gate">
-  <video id="gclip" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-  <div class="gtap"></div>
-  <div class="ghint" id="ghint">المس لتفتح الدعوة</div>
-</div>
+<header class="hero">
+  <p class="kicker">دعوة زفاف</p>
+  <img class="namesimg" data-names="1" alt="كريم ومها" width="480" height="165">
+  <p class="hero-sub">السبت ١٣ مارس ٢٠٢٧ · قاعة اللؤلؤة، الخارجة</p>
+  <img id="cardImg" class="card" alt="دعوة زفاف كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة" width="2160" height="3840">
+  <button class="vbtn" id="watchBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.6l6 3.4-6 3.4z" fill="currentColor" stroke="none"/></svg>
+    شاهد فيديو الدعوة
+  </button>
+</header>
 
-
-<section class="open" id="open">
-  <img id="cardImg" alt="دعوة زفاف كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة" width="2160" height="3840">
-  <div class="cue"><span>⌄</span>اسحب لتفاصيل الفرح</div>
-</section>
-
-<button class="snd" id="snd" aria-pressed="false" aria-label="تشغيل الموسيقى">
+<button class="snd" id="snd" aria-pressed="false" aria-label="تشغيل الموسيقى" type="button">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>
   </svg>
 </button>
 
-<section class="invite" id="invite">
-  <div class="arch">
-    <svg class="crown" viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0.8 170V92c0-14 6-20 20-20h34c12 0 18-6 22-16C84 40 100 6 170 6s86 34 92 50c4 10 10 16 22 16h34c14 0 20 6 20 20v78"/>
-      <path class="thin" d="M7.8 170V97c0-10 4.5-14 15-14h32c13 0 19-6 23-16 6-16 22-48 90.5-48s84.5 32 90.5 48c4 10 10 16 23 16h32c10.5 0 15 4 15 14v73"/>
-    </svg>
-    <div class="body">
-      <p class="bism">بسم الله الرحمن الرحيم</p>
-      <p class="ayah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
-      <p class="surah">سورة الروم</p>
-      <div class="rule"><i></i><b></b><i></i></div>
-      <img class="namesimg" data-names="1" alt="كريم ومها" width="480" height="165">
-      <p class="lead welcome">يسعدنا ويشرفنا حضوركم لمشاركتنا أجمل لحظات عمرنا</p>
-      <p class="small date">السبت ١٣ مارس ٢٠٢٧، ٨:٠٠ مساءً</p>
-      <p class="cntlabel">باقي على الفرح</p>
-      <div class="count">
-        <div><b id="cd">٠</b><span>يوم</span></div>
-        <div><b id="ch">٠</b><span>ساعة</span></div>
-        <div><b id="cm">٠</b><span>دقيقة</span></div>
-        <div><b id="cs">٠</b><span>ثانية</span></div>
-      </div>
-      <div class="jump">
-        <a class="jbtn" href="#wishes">حائط الأمنيات</a>
-        <a class="jbtn" href="#rsvp">تأكيد الحضور</a>
-      </div>
-    </div>
-    <div class="base"><i></i><b></b><i></i></div>
+<section class="sec" id="invite">
+  <p class="lead">بكل الحب والفرح، يتشرف كلٌّ من</p>
+  <div class="fathers">
+    <span>السيد طارق محمد مرزوق<i>والد العريس</i></span>
+    <span>السيد عبد الله عبد المنعم<i>والد العروسة</i></span>
+  </div>
+  <p class="lead">بأن يدعوكم لحضور حفل زفاف نجليهما</p>
+</section>
+
+<section class="sec" id="verse">
+  <p class="bism">بسم الله الرحمن الرحيم</p>
+  <p class="ayah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+  <p class="surah">سورة الروم</p>
+</section>
+
+<section class="sec" id="when">
+  <h2 class="sec-h">الموعد</h2>
+  <div class="rows">
+    <div class="row2"><span>اليوم</span><b>السبت ١٣ مارس ٢٠٢٧</b></div>
+    <div class="row2"><span>الزفاف</span><b>٨:٠٠ مساءً</b></div>
+    <div class="row2"><span>الاستقبال</span><b>من ٧:٠٠ مساءً</b></div>
   </div>
 </section>
 
+<section class="sec" id="where">
+  <h2 class="sec-h">المكان</h2>
+  <p class="venue">قاعة اللؤلؤة</p>
+  <p class="addr">مركز شباب الخارجة (الساحة)<br>الخارجة، الوادي الجديد</p>
+  <a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%B4%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+</section>
 
-<section class="paper-sec" id="wishes">
-  <div class="wrap">
-    <div class="rule"><i></i><b></b><i></i></div>
-    <h2 class="sec-h">حائط الأمنيات</h2>
-    <p class="sec-p">اكتب أمنيتك لكريم ومها، وهتظهر على الحائط.</p>
-    <div class="field"><input id="wName" type="text" maxlength="40" placeholder="اسمك (اختياري)" autocomplete="name"></div>
-    <div class="field"><textarea id="wText" maxlength="240" rows="3" placeholder="أمنيتك…"></textarea></div>
-    <div class="row"><span id="wCnt">٠</span><span>من ٢٤٠ حرف</span></div>
-    <button id="wAdd" class="btn">أضف أمنيتك</button>
-    <p id="wNote" class="note" hidden></p>
-    <ul id="wall" class="wall"></ul>
-    <p class="wallfoot"><span id="wCount">٠</span> أمنية · <button id="wRefresh" class="link">حدّث الحائط</button></p>
+<section class="sec" id="note">
+  <p class="lead">يسعدنا ويشرفنا حضوركم لمشاركتنا أجمل لحظات عمرنا</p>
+</section>
+
+<section class="sec" id="count">
+  <p class="cntlabel">باقي على الفرح</p>
+  <div class="count">
+    <div><b id="cd">٠</b><span>يوم</span></div>
+    <div><b id="ch">٠</b><span>ساعة</span></div>
+    <div><b id="cm">٠</b><span>دقيقة</span></div>
+    <div><b id="cs">٠</b><span>ثانية</span></div>
   </div>
+</section>
+
+<section class="sec" id="directions">
+  <h2 class="sec-h">الوصول والاستفسار</h2>
+  <p class="sec-p">لأي استفسار أو لمعرفة الطريق، كلّمنا على واتساب.</p>
+  <a class="btn2 wa" href="https://wa.me/201000889309" target="_blank" rel="noopener">واتساب ٠١٠٠ ٠٨٨ ٩٣٠٩</a>
 </section>
 
 <section class="paper-sec" id="rsvp">
@@ -287,6 +326,21 @@ html.gatelock,html.gatelock body{overflow:hidden}
   </div>
 </section>
 
+<section class="paper-sec" id="wishes">
+  <div class="wrap">
+    <div class="rule"><i></i><b></b><i></i></div>
+    <h2 class="sec-h">حائط الأمنيات</h2>
+    <p class="sec-p">اكتب أمنيتك لكريم ومها، وهتظهر على الحائط.</p>
+    <div class="field"><input id="wName" type="text" maxlength="40" placeholder="اسمك (اختياري)" autocomplete="name"></div>
+    <div class="field"><textarea id="wText" maxlength="240" rows="3" placeholder="أمنيتك…"></textarea></div>
+    <div class="row"><span id="wCnt">٠</span><span>من ٢٤٠ حرف</span></div>
+    <button id="wAdd" class="btn">أضف أمنيتك</button>
+    <p id="wNote" class="note" hidden></p>
+    <ul id="wall" class="wall"></ul>
+    <p class="wallfoot"><span id="wCount">٠</span> أمنية · <button id="wRefresh" class="link">حدّث الحائط</button></p>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="frule"></div>
   <img class="fnames" data-names="1" alt="كريم ومها" width="480" height="165">
@@ -294,59 +348,92 @@ html.gatelock,html.gatelock body{overflow:hidden}
   <div class="frule"></div>
 </footer>
 
-<div class="sndhint" id="sndHint">المس لتشغيل الموسيقى</div>
-
 <div class="viewer" id="viewer" aria-hidden="true">
   <button class="vclose" id="vClose" aria-label="إغلاق">✕</button>
   <img id="vImg" src="assets/card.webp" alt="دعوة زفاف كريم ومها بالحجم الكامل">
   <div class="vhint">اضغط مرتين للتكبير · اسحب بإصبعين</div>
 </div>
 
-<audio id="weddingAudio" preload="auto" loop playsinline webkit-playsinline></audio>
-<script src="p0.js?v=2"></script><script src="v00.js?v=2"></script><script src="v01.js?v=2"></script><script src="v02.js?v=2"></script><script src="v03.js?v=2"></script><script src="v04.js?v=2"></script><script src="v05.js?v=2"></script><script src="c0.js?v=2"></script><script src="c1.js?v=2"></script><script src="c2.js?v=2"></script><script src="c3.js?v=2"></script><script src="c4.js?v=2"></script><script src="c5.js?v=2"></script><script src="../names.js"></script><script src="../music0.js"></script><script src="../music1.js"></script><script src="../music2.js"></script>
+
+<div class="vplay" id="vplay" aria-hidden="true">
+  <button class="vx" id="vplayClose" aria-label="إغلاق">✕</button>
+  <video id="reel" playsinline webkit-playsinline muted preload="none"></video>
+  <p class="vload" id="vplayNote">جاري تحميل الفيديو…</p>
+</div>
+<audio id="weddingAudio" preload="none" loop playsinline webkit-playsinline></audio>
+<script src="c0.js?v=2"></script><script src="c1.js?v=2"></script><script src="c2.js?v=2"></script><script src="c3.js?v=2"></script><script src="c4.js?v=2"></script><script src="c5.js?v=2"></script><script src="../names.js"></script>
+
 <script>
 (function(){
   function toBlob(b64,type){var raw=atob(b64),b=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)b[i]=raw.charCodeAt(i);return URL.createObjectURL(new Blob([b],{type:type}));}
+  window.__toBlob=toBlob;
   var cu=toBlob((window.CARD_B64||[]).join(''),'image/webp');
   var ci=document.getElementById('cardImg'); if(ci) ci.src=cu;
   var vi=document.getElementById('vImg'); if(vi) vi.src=cu;
   window.__cardUrl=cu;
-  if(window.VID_B64&&window.VID_B64.length){
-    var gv=document.getElementById('gclip');
-    if(gv){ try{ gv.src=toBlob(window.VID_B64.join(''),'video/mp4');
-      if(window.POSTER_B64&&window.POSTER_B64.length){ gv.setAttribute('poster',toBlob(window.POSTER_B64.join(''),'image/webp')); }
-      gv.load(); }catch(e){} }
-  }
   var nu=window.NAMES_B64?toBlob(window.NAMES_B64,'image/webp'):'';
   document.querySelectorAll('[data-names]').forEach(function(el){ if(nu) el.src=nu; });
 })();
 var CFG={whatsapp:'201000889309'};
+/* music: only when the guest presses the speaker, never on its own */
 (function(){
-  var a=document.getElementById('weddingAudio'), b=document.getElementById('snd'), wanted=true;
-  var raw=atob((window.WEDDING_MP3||[]).join('')), bytes=new Uint8Array(raw.length);
-  for(var i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
-  a.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})); a.load(); a.volume=.42;
-  function paint(){
-    b.setAttribute('aria-pressed', String(!a.paused));
-    b.setAttribute('aria-label', a.paused?'تشغيل الموسيقى':'إيقاف الموسيقى');
+  var a=document.getElementById('weddingAudio'), b=document.getElementById('snd');
+  if(!a||!b) return;
+  var loaded=false, built=false;
+  function paint(){ b.setAttribute('aria-pressed', String(!a.paused)); b.setAttribute('aria-label', a.paused?'تشغيل الموسيقى':'إيقاف الموسيقى'); }
+  function load(cb){
+    if(loaded){ cb(); return; }
+    var list=['../music0.js','../music1.js','../music2.js'], n=0;
+    list.forEach(function(src){ var s=document.createElement('script'); s.src=src;
+      s.onload=s.onerror=function(){ if(++n===list.length){ loaded=true; cb(); } }; document.head.appendChild(s); });
   }
-  function start(){ if(!wanted) return; try{ var p=a.play(); if(p&&p.catch) p.catch(paint); }catch(e){ paint(); } }
-  function gesture(e){ if(e.target.closest && e.target.closest('#snd')) return; start(); }
-  ['touchstart','pointerdown','click','keydown'].forEach(function(n){ document.addEventListener(n,gesture,{capture:true,passive:true}); });
-  b.addEventListener('click',function(e){ e.stopPropagation(); if(!a.paused){ wanted=false; a.pause(); } else { wanted=true; start(); } paint(); });
-  ['playing','pause','ended','error','canplay'].forEach(function(n){ a.addEventListener(n,paint); });
-  var hint=document.getElementById('sndHint'), hT=null;
-  function showHint(){ if(!hint) return; hint.classList.add('on'); if(hT) clearTimeout(hT);
-    hT=setTimeout(function(){ hint.classList.remove('on'); },7000); }
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){ a.pause(); }
-    else if(wanted && a.paused){ showHint(); }
+  function build(){
+    if(built) return;
+    var raw=atob((window.WEDDING_MP3||[]).join('')), bytes=new Uint8Array(raw.length);
+    for(var i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})); a.loop=true; a.volume=.4; a.load(); built=true;
+  }
+  b.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(!a.paused){ a.pause(); paint(); return; }
+    load(function(){ build(); var p=a.play(); if(p&&p.catch) p.catch(paint); paint(); });
   });
-  a.addEventListener('playing',function(){ if(hint) hint.classList.remove('on'); });
-  if(hint) hint.addEventListener('click',function(){ wanted=true; start(); hint.classList.remove('on'); });
+  ['playing','pause','ended','error','canplay'].forEach(function(n){ a.addEventListener(n,paint); });
   paint();
 })();
-
+/* the clip: an optional button, loaded only when pressed */
+(function(){
+  var wrap=document.getElementById('vplay'), vid=document.getElementById('reel'),
+      btn=document.getElementById('watchBtn'), x=document.getElementById('vplayClose'), note=document.getElementById('vplayNote');
+  if(!wrap||!btn) return;
+  var loaded=false, built=false;
+  var CH=['p0.js?v=2','v00.js?v=2','v01.js?v=2','v02.js?v=2','v03.js?v=2','v04.js?v=2','v05.js?v=2'];
+  function load(cb){
+    if(loaded){ cb(); return; }
+    var n=0;
+    CH.forEach(function(src){ var s=document.createElement('script'); s.src=src;
+      s.onload=s.onerror=function(){ if(++n===CH.length){ loaded=true; cb(); } }; document.head.appendChild(s); });
+  }
+  function build(){
+    if(built) return;
+    if(window.POSTER_B64&&window.POSTER_B64.length) vid.setAttribute('poster', window.__toBlob(window.POSTER_B64.join(''),'image/webp'));
+    vid.src=window.__toBlob(window.VID_B64.join(''),'video/mp4');
+    built=true;
+  }
+  function open(){
+    wrap.classList.add('on'); note.style.display='block';
+    load(function(){
+      try{ build(); }catch(e){}
+      note.style.display='none';
+      try{ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+    });
+  }
+  function close(){ wrap.classList.remove('on'); try{ vid.pause(); }catch(e){} }
+  btn.addEventListener('click',function(e){ e.preventDefault(); open(); });
+  x.addEventListener('click',function(e){ e.preventDefault(); close(); });
+})();
+</script>
+<script>
 /* full-size viewer: tap the card, pinch or double-tap to zoom, X / Esc / swipe down to close */
 (function(){
   var v=document.getElementById('viewer'), img=document.getElementById('vImg');
@@ -362,7 +449,7 @@ var CFG={whatsapp:'201000889309'};
   function reset(){ s=1; tx=0; ty=0; apply(); }
   function show(){ v.classList.add('on'); v.setAttribute('aria-hidden','false'); isOpen=true; reset(); document.body.style.overflow='hidden'; }
   function hide(){ v.classList.remove('on'); v.setAttribute('aria-hidden','true'); isOpen=false; document.body.style.overflow=''; reset(); }
-  document.getElementById('open').addEventListener('click',show);
+  var opener=document.getElementById('cardImg')||document.getElementById('open'); if(opener) opener.addEventListener('click',show);
   document.getElementById('vClose').addEventListener('click',hide);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen) hide(); });
   function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
@@ -569,130 +656,6 @@ var CFG={whatsapp:'201000889309'};
 </script>
 
 <script>
-/* ---------- opening: clip gate, handover to the live card ---------- */
-var CLIP_CARD={x:0,y:0,w:1,h:1};   /* the clip's last frame is the card, full bleed */
-(function(){
-  var gate=document.getElementById('gate'), v=document.getElementById('gclip');
-  if(!gate||!v) return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen=false; try{ seen=sessionStorage.getItem('km_open')==='1'; }catch(e){}
-  var started=false, done=false, safety=null;
-  function fit(){
-    var img=document.getElementById('cardImg');
-    if(!img||!img.getBoundingClientRect) return;
-    var r=img.getBoundingClientRect();
-    if(r.width<40||r.height<40) return;
-    var cw=v.videoWidth||720, ch=v.videoHeight||1280;
-    if(v.style.width!==cw+'px'){ v.style.width=cw+'px'; v.style.height=ch+'px'; }
-    var s=r.width/(CLIP_CARD.w*cw);
-    var cx=(CLIP_CARD.x+CLIP_CARD.w/2)*cw, cy=(CLIP_CARD.y+CLIP_CARD.h/2)*ch;
-    var tx=(r.left+r.width/2)-cx*s, ty=(r.top+r.height/2)-cy*s;
-    v.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+s.toFixed(5)+')';
-  }
-  function unlock(){ document.documentElement.classList.remove('gatelock'); }
-  function drop(){ gate.classList.add('gone'); unlock(); }
-  function reveal(){
-    if(done) return; done=true;
-    if(safety) clearTimeout(safety);
-    try{ sessionStorage.setItem('km_open','1'); }catch(e){}
-    gate.classList.add('out'); unlock();
-    try{ v.pause(); }catch(e){}
-    setTimeout(drop,380);
-  }
-  var t0=0;
-  function play(){
-    if(started){ if(Date.now()-t0<900) return; reveal(); return; }   /* a second tap skips to the card; the duplicate click from one tap is ignored */
-    started=true; t0=Date.now();
-    gate.classList.add('play');
-    fit();
-    var p;
-    try{ v.currentTime=0; p=v.play(); }catch(e){ reveal(); return; }
-    if(p&&p.catch) p.catch(function(){ reveal(); });
-    safety=setTimeout(reveal,4500);
-  }
-  if(reduce||seen){ drop(); return; }
-  v.addEventListener('loadedmetadata',fit);
-  v.addEventListener('ended',reveal);
-  v.addEventListener('error',function(){ setTimeout(reveal,400); });
-  gate.addEventListener('pointerdown',function(e){ e.preventDefault(); play(); },{passive:false});
-  gate.addEventListener('click',function(e){ e.preventDefault(); play(); });
-  window.addEventListener('resize',fit); window.addEventListener('orientationchange',fit);
-  var img=document.getElementById('cardImg');
-  if(img){ if(img.complete) fit(); img.addEventListener('load',fit); }
-  fit(); requestAnimationFrame(fit); setTimeout(fit,120); setTimeout(fit,600);
-  /* if the clip never becomes playable, do not leave him on a dead frame */
-  setTimeout(function(){ if(!started) return; if(v.readyState<2) reveal(); },2600);
-})();
-
-/* ---------- arch: draw the crown, then the lines one by one ---------- */
-function armArch(){
-  var inv=document.getElementById('invite'); if(!inv) return;
-  var arch=inv.querySelector('.arch'); if(!arch) return;
-  if(arch.getAttribute('data-armed')) return;
-  arch.setAttribute('data-armed','1');
-  var paths=arch.querySelectorAll('.crown path');
-  for(var i=0;i<paths.length;i++){
-    var p=paths[i], L=0;
-    try{ L=p.getTotalLength(); }catch(e){ L=0; }
-    if(L>0){ p.style.strokeDasharray=L; p.style.strokeDashoffset=L; }
-  }
-  arch.classList.add('pre');
-}
-function drawArch(){
-  var inv=document.getElementById('invite'); if(!inv) return;
-  var arch=inv.querySelector('.arch'); if(!arch) return;
-  armArch();
-  if(arch.classList.contains('drawn')) return;
-  void arch.offsetWidth;
-  arch.classList.add('drawn');
-}
-armArch();
-var REVS=[];
-(function(){
-  var inv=document.getElementById('invite');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ drawArch(); io.disconnect(); } }); },{threshold:.12});
-    if(inv) io.observe(inv);
-  }
-  setTimeout(function(){ var a=inv&&inv.querySelector('.arch'); if(a) a.classList.add('drawn'); },6000);
-})();
-
-/* ---------- section reveals ---------- */
-(function(){
-  var secs=[].slice.call(document.querySelectorAll('.paper-sec, footer'));
-  secs.forEach(function(s){ s.classList.add('rev'); REVS=secs; });
-  setTimeout(function(){ secs.forEach(function(s){ s.classList.add('in'); }); },6000);
-})();
-
-/* ---------- reveal check on scroll (independent of IO) ---------- */
-function checkReveals(){
-  var vh=window.innerHeight||900, i;
-  var a=document.querySelector('.arch');
-  if(a && !a.classList.contains('drawn') && a.getBoundingClientRect().top < vh*0.88) drawArch();
-  for(i=0;i<REVS.length;i++){ var r=REVS[i];
-    if(!r.classList.contains('in') && r.getBoundingClientRect().top < vh*0.94) r.classList.add('in'); }
-}
-window.addEventListener('scroll',checkReveals,{passive:true});
-window.addEventListener('resize',checkReveals);
-setTimeout(checkReveals,300);
-
-/* ---------- scroll parallax ---------- */
-(function(){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var card=document.getElementById('cardImg'); if(!card) return;
-  var run=false, last=0;
-  function frame(){
-    run=false;
-    var y=window.scrollY||window.pageYOffset||0;
-    if(Math.abs(y-last)<0.5) return; last=y;
-    var k=Math.min(y,760);
-    var sc=1-Math.min(k/760,1)*0.07;
-    card.style.transform='translate3d(0,'+(k*0.17).toFixed(2)+'px,0) scale('+sc.toFixed(4)+')';
-  }
-  function onScroll(){ if(!run){ run=true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll',onScroll,{passive:true});
-})();
-
 /* ---------- countdown digits ---------- */
 (function(){
   ['cd','ch','cm','cs'].forEach(function(id){
@@ -704,6 +667,5 @@ setTimeout(checkReveals,300);
   });
 })();
 </script>
-
 </body>
 </html>
