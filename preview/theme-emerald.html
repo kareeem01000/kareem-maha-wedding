@@ -577,11 +577,7 @@ var CFG={whatsapp:'201000889309'};
 (function(){
   var KEY='km_wishes_v3', wall=document.getElementById('wall');
   var API='https://script.google.com/macros/s/AKfycbwrAEX0EcpX_VPW_vXW_t2v3OFzQUzMmhBZAn9n3Y7MKt4H-taI_HGkuelPx4QvsCU1/exec';
-  var SEED=[
-    {n:'أسرة كريم', t:'ربنا يبارك لكم ويجمع بينكم على خير دايماً'},
-    {n:'أسرة مها', t:'عقبال ما نفرح بيكم ويسعدكم فرح ما يتعاش'},
-    {n:'أصدقاؤكم', t:'أجمل ليلة وأحلى بداية… يا كريم ومها'}
-  ];
+  var SEED=[];
   var remote=null, extra=[], readOk=false, pending=null, cur=null, wT=null, vT=null;
   function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
   function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
