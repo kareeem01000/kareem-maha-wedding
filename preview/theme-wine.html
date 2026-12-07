@@ -427,7 +427,7 @@ body{position:relative}
 
 <div class="viewer" id="viewer" aria-hidden="true">
   <button class="vclose" id="vClose" aria-label="إغلاق">✕</button>
-  <img id="vImg" src="assets/card.webp" alt="دعوة زفاف كريم ومها بالحجم الكامل">
+  <img id="vImg" alt="دعوة زفاف كريم ومها بالحجم الكامل" decoding="async">
   <div class="vhint">اضغط مرتين للتكبير · اسحب بإصبعين</div>
 </div>
 
@@ -446,7 +446,7 @@ body{position:relative}
   window.__toBlob=toBlob;
   var cu=toBlob((window.CARD_B64||[]).join(''),'image/webp');
   var ci=document.getElementById('cardImg'); if(ci) ci.src=cu;
-  var vi=document.getElementById('vImg'); if(vi) vi.src=cu;
+  var vi=document.getElementById('vImg'); if(vi && (window.CARD_B64||[]).length) vi.src=cu; else if(vi) vi.removeAttribute('src');
   window.__cardUrl=cu;
   var nu=window.NAMES_B64?toBlob(window.NAMES_B64,'image/webp'):'';
   document.querySelectorAll('[data-names]').forEach(function(el){ if(nu) el.src=nu; });
