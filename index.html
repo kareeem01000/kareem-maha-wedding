@@ -455,6 +455,7 @@ html,body{max-width:100vw}
     <textarea id="wText" maxlength="240" placeholder="اكتب أمنيتك من قلبك…"></textarea>
     <div class="cnt"><span id="wCnt">٠</span> / ٢٤٠</div>
     <button class="wbtn" id="wAdd">ثبّت أمنيتك على الحائط ❤</button>
+    <p class="note" id="wNote" hidden style="margin-top:12px"></p>
   </div>
   <div class="wtop">
     <span class="c"><b id="wCount">—</b> أمنية على الحائط</span>
@@ -859,7 +860,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 
-/* wishes wall: backend (JSONP read, no-cors write) + seeded/local fallback */
+/* wishes wall: JSONP read + JSONP write with honest confirmation, local fallback */
 (function(){
   var KEY='km_wishes_v2', wall=document.getElementById('wall');
   var API='https://script.google.com/macros/s/AKfycbwrAEX0EcpX_VPW_vXW_t2v3OFzQUzMmhBZAn9n3Y7MKt4H-taI_HGkuelPx4QvsCU1/exec';
@@ -868,7 +869,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     {n:'أسرة مها', t:'عقبال ما نفرح بيكم ويسعدكم فرح ما يتعاش ❤'},
     {n:'أصدقاؤكم', t:'أجمل ليلة وأحلى بداية… يا كريم ومها ❤'}
   ];
-  var remote=null, extra=[], readOk=false;
+  var remote=null, extra=[], readOk=false, pending=null, cur=null, wT=null, vT=null;
   function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
   function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
   var AR='٠١٢٣٤٥٦٧٨٩';
@@ -894,6 +895,28 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     });
     document.getElementById('wCount').textContent=ar(all.length);
   }
+  function say(txt, good, linkText, href){
+    var el=document.getElementById('wNote'); if(!el) return;
+    el.hidden=false; el.style.color = good ? '#a9d6a9' : '#e0a17a';
+    el.textContent=txt;
+    if(linkText && href){
+      var a=document.createElement('a');
+      a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=linkText;
+      el.appendChild(document.createTextNode(' '));
+      el.appendChild(a);
+    }
+  }
+  function waWish(n,t){
+    return 'https://wa.me/'+(window.CFG&&CFG.whatsapp?CFG.whatsapp:'')+'?text='+
+      encodeURIComponent('أمنية لفرح كريم ومها\nمن: '+n+'\n'+t);
+  }
+  function failWish(){
+    if(!cur) return;
+    var c=cur; cur=null; pending=null;
+    if(wT){ clearTimeout(wT); wT=null; }
+    if(vT){ clearTimeout(vT); vT=null; }
+    say('مش قادرين نتأكد إن أمنيتك اتسجلت.', false, 'ابعتھا على واتساب ↗', waWish(c.n,c.t));
+  }
   window.showWishes=function(d){
     try{
       if(d && d.ok){
@@ -901,21 +924,32 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
         readOk=true;
         try{ localStorage.removeItem(KEY); }catch(e){}
         render();
+        if(pending){
+          var hit=remote.some(function(r){ return r.n===pending.n && r.t===pending.t; });
+          if(hit){
+            pending=null; cur=null;
+            if(wT){ clearTimeout(wT); wT=null; }
+            if(vT){ clearTimeout(vT); vT=null; }
+            say('أمنيتك اتسجلت على الحائط ❤', true);
+          }
+        }
       }
     }catch(e){}
+  };
+  window.kmWriteWish=function(d){
+    if(wT){ clearTimeout(wT); wT=null; }
+    if(!cur) return;
+    if(!(d && d.ok && d.type==='wish')){ failWish(); return; }
+    if(vT) clearTimeout(vT);
+    vT=setTimeout(function(){ vT=null; if(pending) failWish(); },6000);
+    read();
   };
   function read(){
     try{
       var s=document.createElement('script');
-      s.src=API+'?callback=showWishes&t='+Date.now();
+      s.src=API+'?callback=showWishes&_='+Date.now();
       s.onerror=function(){};
       (document.head||document.body).appendChild(s);
-    }catch(e){}
-  }
-  function post(payload){
-    try{
-      fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify(payload)}).then(function(){},function(){});
     }catch(e){}
   }
   var ta=document.getElementById('wText'), nm=document.getElementById('wName');
@@ -927,11 +961,22 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     var who=nm.value.trim()||'ضيف', msg=t.slice(0,240);
     extra.unshift({n:who, t:msg});
     var a=load(); a.push({n:who, t:msg}); save(a);
-    post({type:'wish', name:who, message:msg});
     ta.value=''; document.getElementById('wCnt').textContent='٠'; render();
     ta.blur(); nm.blur();
     var c=document.getElementById('wCount'); c.style.color='var(--gold-soft)';
     setTimeout(function(){ c.style.color=''; },900);
+    cur={n:who, t:msg}; pending={n:who, t:msg};
+    say('بنسجل أمنيتك…', true);
+    if(wT) clearTimeout(wT);
+    if(vT){ clearTimeout(vT); vT=null; }
+    wT=setTimeout(function(){ wT=null; if(pending) failWish(); },8000);
+    try{
+      var s=document.createElement('script');
+      s.src=API+'?action=wish&name='+encodeURIComponent(who)+'&message='+encodeURIComponent(msg)+
+        '&callback=kmWriteWish&_='+Date.now();
+      s.onerror=function(){ failWish(); };
+      (document.head||document.body).appendChild(s);
+    }catch(e){ failWish(); }
   };
   document.getElementById('wRefresh').onclick=function(){ render(); read(); };
   render(); read();
@@ -1046,7 +1091,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
   try{ var saved=localStorage.getItem('km_ticket_name'); if(saved) nameIn.value=saved; }catch(e){}
 })();
 
-/* rsvp: local save + whatsapp */
+/* rsvp: local save + JSONP write with honest confirmation */
 (function(){
   var API='https://script.google.com/macros/s/AKfycbwrAEX0EcpX_VPW_vXW_t2v3OFzQUzMmhBZAn9n3Y7MKt4H-taI_HGkuelPx4QvsCU1/exec';
   var opts=document.getElementById('rsOpts');
@@ -1069,13 +1114,37 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
       att==='yes'?('هحضر بإذن الله — عدد الأفراد: '+g):'للأسف مش هقدر أحضر'];
     if(m) lines.push('رسالة: '+m);
     try{ localStorage.setItem('km_rsvp',JSON.stringify({n:n,att:att,g:g,m:m,t:Date.now()})); }catch(e){}
+    var wa='https://wa.me/'+(window.CFG&&CFG.whatsapp?CFG.whatsapp:'')+'?text='+encodeURIComponent(lines.join('\n'));
+    var done=false, tm=null;
+    function link(txt,href){
+      var a=document.createElement('a');
+      a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=txt;
+      ok.appendChild(document.createTextNode(' ')); ok.appendChild(a);
+    }
+    function succeed(){
+      if(done) return; done=true; if(tm) clearTimeout(tm);
+      ok.hidden=false; ok.style.color='#a9d6a9';
+      ok.textContent = att==='yes' ? 'تمام يا '+n+'، مستنيينك ❤' : 'شكراً إنك قولتنا، هنوحشك ❤';
+      link('افتح واتساب ↗', wa);
+      try{ window.open(wa,'_blank'); }catch(e){}
+    }
+    function fail(){
+      if(done) return; done=true; if(tm) clearTimeout(tm);
+      ok.hidden=false; ok.style.color='#e0a17a';
+      ok.textContent='مش قادرين نتأكد إن تأكيدك وصل.';
+      link('ابعت التأكيد على واتساب ↗', wa);
+    }
+    ok.hidden=false; ok.style.color='#e0a17a'; ok.textContent='بنسجل تأكيدك…';
+    window.kmWriteRsvp=function(d){ (d && d.ok && d.type==='rsvp') ? succeed() : fail(); };
+    tm=setTimeout(fail,8000);
     try{
-      fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({type:'rsvp', name:n, attending:att, guests:g, message:m})}).then(function(){},function(){});
-    }catch(e){}
-    ok.hidden=false; ok.style.color='#a9d6a9';
-    ok.textContent= att==='yes' ? 'تمام يا '+n+'، مستنيينك ❤ بنفتح واتساب عشان التأكيد يوصل.' : 'شكراً إنك قولتنا، هنوحشك ❤ بنفتح واتساب.';
-    window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
+      var s=document.createElement('script');
+      s.src=API+'?action=rsvp&name='+encodeURIComponent(n)+'&attending='+encodeURIComponent(att)+
+        '&guests='+encodeURIComponent(g)+'&message='+encodeURIComponent(m)+
+        '&callback=kmWriteRsvp&_='+Date.now();
+      s.onerror=function(){ fail(); };
+      (document.head||document.body).appendChild(s);
+    }catch(e){ fail(); }
   };
 })();
 
