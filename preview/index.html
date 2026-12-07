@@ -212,7 +212,7 @@ html.gatelock,html.gatelock body{overflow:hidden}
 
 
 <section class="open" id="open">
-  <img id="cardImg" alt="دعوة زفاف كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة" width="692" height="1280">
+  <img id="cardImg" alt="دعوة زفاف كريم ومها — السبت ١٣ مارس ٢٠٢٧، قاعة اللؤلؤة، الخارجة" width="2160" height="3840">
   <div class="cue"><span>⌄</span>اسحب لتفاصيل الفرح</div>
 </section>
 
@@ -303,7 +303,7 @@ html.gatelock,html.gatelock body{overflow:hidden}
 </div>
 
 <audio id="weddingAudio" preload="auto" loop playsinline webkit-playsinline></audio>
-<script src="v00.js"></script><script src="v01.js"></script><script src="v02.js"></script><script src="v03.js"></script><script src="v04.js"></script><script src="v05.js"></script><script src="v06.js"></script><script src="v07.js"></script><script src="v08.js"></script><script src="v09.js"></script><script src="v10.js"></script><script src="v11.js"></script><script src="c0.js"></script><script src="c1.js"></script><script src="c2.js"></script><script src="../names.js"></script><script src="../music0.js"></script><script src="../music1.js"></script><script src="../music2.js"></script>
+<script src="p0.js"></script><script src="v00.js"></script><script src="v01.js"></script><script src="v02.js"></script><script src="v03.js"></script><script src="v04.js"></script><script src="v05.js"></script><script src="c0.js"></script><script src="c1.js"></script><script src="c2.js"></script><script src="c3.js"></script><script src="c4.js"></script><script src="c5.js"></script><script src="../names.js"></script><script src="../music0.js"></script><script src="../music1.js"></script><script src="../music2.js"></script>
 <script>
 (function(){
   function toBlob(b64,type){var raw=atob(b64),b=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)b[i]=raw.charCodeAt(i);return URL.createObjectURL(new Blob([b],{type:type}));}
@@ -313,7 +313,9 @@ html.gatelock,html.gatelock body{overflow:hidden}
   window.__cardUrl=cu;
   if(window.VID_B64&&window.VID_B64.length){
     var gv=document.getElementById('gclip');
-    if(gv){ try{ gv.src=toBlob(window.VID_B64.join(''),'video/mp4'); gv.load(); }catch(e){} }
+    if(gv){ try{ gv.src=toBlob(window.VID_B64.join(''),'video/mp4');
+      if(window.POSTER_B64&&window.POSTER_B64.length){ gv.setAttribute('poster',toBlob(window.POSTER_B64.join(''),'image/webp')); }
+      gv.load(); }catch(e){} }
   }
   var nu=window.NAMES_B64?toBlob(window.NAMES_B64,'image/webp'):'';
   document.querySelectorAll('[data-names]').forEach(function(el){ if(nu) el.src=nu; });
@@ -568,7 +570,7 @@ var CFG={whatsapp:'201000889309'};
 
 <script>
 /* ---------- opening: clip gate, handover to the live card ---------- */
-var CLIP_CARD={x:0.01944,y:0,w:0.96111,h:1};   /* card rect as a fraction of the clip frame */
+var CLIP_CARD={x:0,y:0,w:1,h:1};   /* the clip's last frame is the card, full bleed */
 (function(){
   var gate=document.getElementById('gate'), v=document.getElementById('gclip');
   if(!gate||!v) return;
@@ -703,4 +705,4 @@ setTimeout(checkReveals,300);
 </script>
 
 </body>
-            </html>
+</html>
