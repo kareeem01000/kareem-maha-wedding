@@ -599,9 +599,10 @@ var CLIP_CARD={x:0,y:0,w:1,h:1};   /* the clip's last frame is the card, full bl
     try{ v.pause(); }catch(e){}
     setTimeout(drop,380);
   }
+  var t0=0;
   function play(){
-    if(started){ reveal(); return; }   /* a second tap skips straight to the card */
-    started=true;
+    if(started){ if(Date.now()-t0<900) return; reveal(); return; }   /* a second tap skips to the card; the duplicate click from one tap is ignored */
+    started=true; t0=Date.now();
     gate.classList.add('play');
     fit();
     var p;
