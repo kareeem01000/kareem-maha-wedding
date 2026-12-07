@@ -875,7 +875,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
   function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
   function items(){
     if(remote && remote.length) return extra.concat(remote);
-    return extra.concat(load().slice().reverse(), SEED.slice().reverse());
+    return load().slice().reverse().concat(SEED.slice().reverse());
   }
   function render(){
     var all=items();
