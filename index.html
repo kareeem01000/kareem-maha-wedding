@@ -461,7 +461,7 @@ html,body{max-width:100vw}
     <button id="wRefresh">تحديث ↻</button>
   </div>
   <ul class="wall" id="wall"></ul>
-  <p class="note">أمنياتك بتتحفظ على جهازك بس، ومش بتتبعت لحد. عايز تبعتها للعروسين؟ ابعتھا على واتساب.</p>
+  <p class="note">أمنيتك هتظهر على الحائط وتوصل للعروسين بإذن الله ❤</p>
 </section>
 
 <section class="block share" id="share">
@@ -859,22 +859,28 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 
-/* wishes wall: seeded family wishes + device-local ones */
+/* wishes wall: backend (JSONP read, no-cors write) + seeded/local fallback */
 (function(){
   var KEY='km_wishes_v2', wall=document.getElementById('wall');
+  var API='https://script.google.com/macros/s/AKfycbwrAEX0EcpX_VPW_vXW_t2v3OFzQUzMmhBZAn9n3Y7MKt4H-taI_HGkuelPx4QvsCU1/exec';
   var SEED=[
     {n:'أسرة كريم', t:'ربنا يبارك لكم ويجمع بينكم على خير دايماً ❤'},
     {n:'أسرة مها', t:'عقبال ما نفرح بيكم ويسعدكم فرح ما يتعاش ❤'},
     {n:'أصدقاؤكم', t:'أجمل ليلة وأحلى بداية… يا كريم ومها ❤'}
   ];
+  var remote=null, extra=[];
   function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
   function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
   var AR='٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
+  function items(){
+    if(remote && remote.length) return extra.concat(remote);
+    return extra.concat(load().slice().reverse(), SEED.slice().reverse());
+  }
   function render(){
-    var mine=load(), all=SEED.concat(mine);
+    var all=items();
     wall.innerHTML='';
-    all.slice().reverse().forEach(function(w){
+    all.forEach(function(w){
       var li=document.createElement('li');
       var b=document.createElement('b'); b.textContent=w.n||'ضيف';
       var p=document.createElement('span'); p.textContent=w.t;
@@ -882,20 +888,40 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     });
     document.getElementById('wCount').textContent=ar(all.length);
   }
+  window.showWishes=function(d){
+    try{ if(d && d.ok){ remote=(d.wishes||[]).map(function(w){ return {n:w.name, t:w.message}; }); render(); } }catch(e){}
+  };
+  function read(){
+    try{
+      var s=document.createElement('script');
+      s.src=API+'?callback=showWishes&t='+Date.now();
+      s.onerror=function(){};
+      (document.head||document.body).appendChild(s);
+    }catch(e){}
+  }
+  function post(payload){
+    try{
+      fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)}).then(function(){},function(){});
+    }catch(e){}
+  }
   var ta=document.getElementById('wText'), nm=document.getElementById('wName');
   ta.addEventListener('input',function(){
     document.getElementById('wCnt').textContent=ar(ta.value.length);
   });
   document.getElementById('wAdd').onclick=function(){
     var t=ta.value.trim(); if(!t) return;
-    var a=load(); a.push({n:(nm.value.trim()||'ضيف'), t:t.slice(0,240)}); save(a);
+    var who=nm.value.trim()||'ضيف', msg=t.slice(0,240);
+    extra.unshift({n:who, t:msg});
+    var a=load(); a.push({n:who, t:msg}); save(a);
+    post({type:'wish', name:who, message:msg});
     ta.value=''; document.getElementById('wCnt').textContent='٠'; render();
     ta.blur(); nm.blur();
     var c=document.getElementById('wCount'); c.style.color='var(--gold-soft)';
     setTimeout(function(){ c.style.color=''; },900);
   };
-  document.getElementById('wRefresh').onclick=render;
-  render();
+  document.getElementById('wRefresh').onclick=function(){ render(); read(); };
+  render(); read();
 })();
 
 /* share: calendar, ics, whatsapp, copy, qr */
@@ -1009,6 +1035,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
 
 /* rsvp: local save + whatsapp */
 (function(){
+  var API='https://script.google.com/macros/s/AKfycbwrAEX0EcpX_VPW_vXW_t2v3OFzQUzMmhBZAn9n3Y7MKt4H-taI_HGkuelPx4QvsCU1/exec';
   var opts=document.getElementById('rsOpts');
   Array.prototype.forEach.call(opts.querySelectorAll('input'),function(r){
     r.addEventListener('change',function(){
@@ -1029,6 +1056,10 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
       att==='yes'?('هحضر بإذن الله — عدد الأفراد: '+g):'للأسف مش هقدر أحضر'];
     if(m) lines.push('رسالة: '+m);
     try{ localStorage.setItem('km_rsvp',JSON.stringify({n:n,att:att,g:g,m:m,t:Date.now()})); }catch(e){}
+    try{
+      fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({type:'rsvp', name:n, attending:att, guests:g, message:m})}).then(function(){},function(){});
+    }catch(e){}
     ok.hidden=false; ok.style.color='#a9d6a9';
     ok.textContent= att==='yes' ? 'تمام يا '+n+'، مستنيينك ❤ بنفتح واتساب عشان التأكيد يوصل.' : 'شكراً إنك قولتنا، هنوحشك ❤ بنفتح واتساب.';
     window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
