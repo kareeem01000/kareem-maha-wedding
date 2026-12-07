@@ -868,13 +868,19 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     {n:'أسرة مها', t:'عقبال ما نفرح بيكم ويسعدكم فرح ما يتعاش ❤'},
     {n:'أصدقاؤكم', t:'أجمل ليلة وأحلى بداية… يا كريم ومها ❤'}
   ];
-  var remote=null, extra=[];
+  var remote=null, extra=[], readOk=false;
   function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
   function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
   var AR='٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/[0-9]/g,function(c){return AR[+c]}); }
   function items(){
-    if(remote && remote.length) return extra.concat(remote);
+    if(readOk){
+      var srv=remote||[];
+      var keep=extra.filter(function(e){
+        return !srv.some(function(r){ return r.n===e.n && r.t===e.t; });
+      });
+      return keep.concat(srv.length?srv:SEED.slice().reverse());
+    }
     return load().slice().reverse().concat(SEED.slice().reverse());
   }
   function render(){
@@ -889,7 +895,14 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
     document.getElementById('wCount').textContent=ar(all.length);
   }
   window.showWishes=function(d){
-    try{ if(d && d.ok){ remote=(d.wishes||[]).map(function(w){ return {n:w.name, t:w.message}; }); render(); } }catch(e){}
+    try{
+      if(d && d.ok){
+        remote=(d.wishes||[]).map(function(w){ return {n:w.name, t:w.message}; });
+        readOk=true;
+        try{ localStorage.removeItem(KEY); }catch(e){}
+        render();
+      }
+    }catch(e){}
   };
   function read(){
     try{
