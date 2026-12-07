@@ -592,7 +592,7 @@ var CFG = {
   hall:'قاعة اللؤلؤة',
   addr:'مركز شباب الخارجة (الساحة) — الخارجة، الوادي الجديد',
   whatsapp:'201000889309',                /* رقم تأكيد الحضور */
-  gcal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81+%D9%83%D8%B1%D9%8A%D9%85+%D9%88%D9%85%D9%87%D8%A7&dates=20270313T170000Z/20270313T210000Z&location=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9',
+  gcal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81+%D9%83%D8%B1%D9%8A%D9%85+%D9%88%D9%85%D9%87%D8%A7&dates=20270313T180000Z/20270313T210000Z&location=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9',
   maps:'https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%84%D8%A4%D9%84%D8%A4%D8%A9+%D9%85%D8%B1%D9%83%D8%B2+%D8%B4%D8%A8%D8%A7%D8%A8+%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D8%A9'
 };
 </script>
@@ -907,7 +907,7 @@ function IMG(k){ var M=window.COUPLE||{}; return M[k]?('data:image/webp;base64,'
   /* .ics */
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kareem and Maha//Wedding//AR','CALSCALE:GREGORIAN',
     'BEGIN:VEVENT','UID:kareem-maha-20270313@wedding','DTSTAMP:20261206T190000Z',
-    'DTSTART:20270313T180000Z','DTEND:20270313T220000Z',
+    'DTSTART:20270313T180000Z','DTEND:20270313T210000Z',
     'SUMMARY:زفاف كريم ومها','LOCATION:قاعة اللؤلؤة — مركز شباب الخارجة (الساحة)، الخارجة، الوادي الجديد',
     'DESCRIPTION:السبت ١٣ مارس ٢٠٢٧ — استقبال من ٧:٠٠ مساءً\\n'+LIVE,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
